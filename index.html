@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ular Tangga Asmara — Edisi Romantis 21+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --velvet-bg-1: #120810;
+      --velvet-bg-2: #1f0c18;
+      --rose-gold: #e6b3a3;
+      --champagne: #f3cf8a;
+      --crimson: #9e2a47;
+      --cream: #fdf2f4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 20% 15%, #2f1124 0%, #1f0c18 48%, #120810 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .velvet-card {
+      background: linear-gradient(145deg, rgba(44, 17, 34, 0.9), rgba(22, 9, 17, 0.94));
+      border: 1px solid rgba(230, 179, 163, 0.3);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 207, 138, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn-luxury {
+      background: linear-gradient(135deg, #e6b3a3 0%, #f3cf8a 52%, #cfa072 100%);
+      color: #210a15;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(243, 207, 138, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-luxury:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(243, 207, 138, 0.4);
+      filter: brightness(1.05);
+    }
+    .btn-luxury:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-luxury:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, #9e2a47 0%, #751b33 100%);
+      color: #fdf2f4;
+      border: 1px solid rgba(230, 179, 163, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-crimson:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #b83254 0%, #8a203c 100%);
+    }
+
+    /* Papan Permainan 10x10 */
+    .board-frame {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      aspect-ratio: 1 / 1;
+      border-radius: 1.5rem;
+      padding: 8px;
+      background: linear-gradient(135deg, #f3cf8a, #9e2a47, #e6b3a3, #4a1226);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7), 0 0 36px rgba(158, 42, 71, 0.28);
+      margin: 0 auto;
+    }
+
+    .board-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.1rem;
+      overflow: hidden;
+      background-color: #1c0b16;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cell {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 3px 4px;
+      font-size: clamp(0.55rem, 1.45vw, 0.78rem);
+      font-weight: 600;
+      color: rgba(253, 242, 244, 0.68);
+      border: 1px solid rgba(230, 179, 163, 0.13);
+      user-select: none;
+    }
+
+    .cell-even { background: rgba(42, 15, 31, 0.92); }
+    .cell-odd { background: rgba(62, 21, 42, 0.92); }
+
+    .cell-start {
+      background: linear-gradient(135deg, #4b1d31, #270e1a) !important;
+      border-color: rgba(243, 207, 138, 0.45);
+    }
+
+    .cell-finish {
+      background: linear-gradient(135deg, #e6b3a3 0%, #f3cf8a 60%, #b8804a 100%) !important;
+      color: #210a15 !important;
+      font-weight: 800;
+    }
+
+    .cell-challenge {
+      background: linear-gradient(135deg, rgba(158, 42, 71, 0.62), rgba(84, 18, 39, 0.88)) !important;
+      box-shadow: inset 0 0 12px rgba(243, 207, 138, 0.2);
+      border-color: rgba(243, 207, 138, 0.36);
+    }
+
+    .challenge-pulse {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.85rem, 2.2vw, 1.4rem);
+      padding-top: 6px;
+      animation: soft-pulse 2.2s ease-in-out infinite;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+    }
+
+    @keyframes soft-pulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.88; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+
+    #board-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    #tokens-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .player-token {
+      position: absolute;
+      width: 9%;
+      height: 9%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1rem, 3vw, 1.85rem);
+      transform: translate(-50%, -50%);
+      transition: left 0.24s ease-out, top 0.24s ease-out;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+      border: 2.5px solid #f3cf8a;
+      background: radial-gradient(circle at 30% 30%, #4d1931, #190912);
+      will-change: left, top, transform;
+    }
+
+    .player-token.active-glow {
+      z-index: 15;
+      animation: golden-aura 1.6s ease-in-out infinite;
+    }
+
+    .player-token.hopping {
+      animation: token-hop 0.24s ease-in-out;
+    }
+
+    .player-token.sliding {
+      transition: left 0.72s cubic-bezier(0.34, 1.2, 0.64, 1), top 0.72s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+
+    @keyframes token-hop {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -95%) scale(1.22); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes golden-aura {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(243, 207, 138, 0.72), 0 6px 14px rgba(0, 0, 0, 0.65); }
+      50% { box-shadow: 0 0 0 9px rgba(243, 207, 138, 0), 0 6px 14px rgba(0, 0, 0, 0.65); }
+    }
+
+    /* Dadu */
+    .dice-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 1.25rem;
+      background: linear-gradient(145deg, #3c1628, #180a12);
+      border: 2px solid rgba(243, 207, 138, 0.75);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 13px;
+      gap: 4px;
+      align-items: center;
+      justify-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dice-wrap:hover:not(.disabled) {
+      transform: scale(1.06);
+      box-shadow: 0 12px 28px rgba(243, 207, 138, 0.25);
+    }
+    .dice-wrap.disabled {
+      cursor: default;
+      opacity: 0.68;
+    }
+
+    .dice-pip {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff5d6, #f3cf8a, #c8915a);
+      box-shadow: 0 0 8px rgba(243, 207, 138, 0.6);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.1s ease, transform 0.1s ease;
+    }
+    .dice-pip.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .dice-rolling {
+      animation: dice-spin 0.16s infinite alternate ease-in-out;
+    }
+
+    @keyframes dice-spin {
+      0% { transform: rotate(-16deg) scale(1.08); }
+      100% { transform: rotate(16deg) scale(1.12); }
+    }
+
+    .modal-pop {
+      animation: modal-fade-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modal-fade-in {
+      0% { opacity: 0; transform: scale(0.93) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .illustration-frame {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at 50% 42%, rgba(158, 42, 71, 0.4) 0%, rgba(18, 8, 16, 0.96) 74%);
+      border: 1px solid rgba(243, 207, 138, 0.42);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.6), 0 10px 26px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .illustration-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(243, 207, 138, 0.15) 50%, transparent 75%);
+      transform: translateX(-100%);
+      animation: art-shimmer 2.9s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .illustration-frame svg {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gallery-art-box {
+      width: 100%;
+      height: 145px;
+      border-radius: 1rem;
+      background: radial-gradient(circle at 50% 42%, rgba(158, 42, 71, 0.35) 0%, rgba(18, 8, 16, 0.96) 75%);
+      border: 1px solid rgba(230, 179, 163, 0.3);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-art-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes art-shimmer {
+      0% { transform: translateX(-110%); }
+      55%, 100% { transform: translateX(110%); }
+    }
+
+    .icon-option {
+      border: 1.5px solid rgba(230, 179, 163, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.15s ease;
+    }
+    .icon-option.selected {
+      border-color: #f3cf8a;
+      background: rgba(243, 207, 138, 0.2);
+      transform: scale(1.08);
+      box-shadow: 0 0 12px rgba(243, 207, 138, 0.3);
+    }
+
+    .luxury-scroll::-webkit-scrollbar { width: 6px; }
+    .luxury-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 999px; }
+    .luxury-scroll::-webkit-scrollbar-thumb { background: rgba(230, 179, 163, 0.4); border-radius: 999px; }
+
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-5">
+
+  <!-- Canvas Hujan Kelopak Mawar -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="w-full max-w-6xl flex items-center justify-between gap-2 mb-4 px-1">
+    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl sm:text-2xl velvet-card border border-[#f3cf8a]/50 shrink-0">
+        🌹
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-serif-luxury text-lg sm:text-3xl font-semibold tracking-wide text-[#f3cf8a] leading-tight truncate">
+          Ular Tangga <span class="italic text-[#fdf2f4]">Asmara</span>
+        </h1>
+        <p class="text-[10px] sm:text-xs text-[#e6b3a3] tracking-widest uppercase truncate">
+          Edisi Romantis • Khusus Pasangan 21+
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button id="btn-gallery" type="button" class="velvet-card px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#f3cf8a] flex items-center gap-1.5 hover:border-[#f3cf8a]/70 transition">
+        <span>🖼️</span>
+        <span class="hidden sm:inline">Galeri Kartu</span>
+      </button>
+      <button id="btn-sound" type="button" class="velvet-card px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#fdf2f4] flex items-center gap-1.5 hover:border-[#f3cf8a]/70 transition">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Suara</span>
+      </button>
+      <button id="btn-restart" type="button" class="velvet-card px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#e6b3a3] flex items-center gap-1.5 hover:border-[#f3cf8a]/70 transition">
+        <span>↺</span>
+        <span class="hidden sm:inline">Mulai Ulang</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Area Utama Permainan -->
+  <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- Papan 10x10 -->
+    <section class="lg:col-span-7 xl:col-span-8 flex flex-col items-center w-full">
+      <div class="board-frame">
+        <div class="board-inner">
+          <div class="board-grid" id="board-grid"></div>
+          <svg id="board-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+          <div id="tokens-layer"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-3 px-4 py-2 rounded-full velvet-card text-xs text-[#fdf2f4]/85">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-1 rounded-full bg-[#f3cf8a] inline-block"></span> Tangga (Naik)</span>
+        <span class="text-[#e6b3a3]/40">•</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-1 rounded-full bg-[#c93b5e] inline-block"></span> Pita (Turun)</span>
+        <span class="text-[#e6b3a3]/40">•</span>
+        <span class="flex items-center gap-1">🔥 💋 ✨ Tantangan Asmara</span>
+      </div>
+    </section>
+
+    <!-- Panel Kontrol Kanan -->
+    <aside class="lg:col-span-5 xl:col-span-4 w-full flex flex-col gap-4">
+
+      <div class="velvet-card rounded-3xl p-4 text-center">
+        <div class="text-[11px] uppercase tracking-[0.2em] text-[#e6b3a3] font-semibold mb-1">Suasana Malam Ini</div>
+        <div id="status-message" class="font-serif-luxury text-lg sm:text-xl text-[#fdf2f4] min-h-[2.2rem] flex items-center justify-center">
+          Atur pasangan untuk memulai ✨
+        </div>
+      </div>
+
+      <div class="velvet-card rounded-3xl p-5 flex flex-col items-center gap-4">
+        <div class="flex items-center justify-center gap-5 w-full">
+          <div id="dice-box" class="dice-wrap" role="button" tabindex="0" aria-label="Lempar dadu">
+            <div class="dice-pip" id="pip-0"></div>
+            <div class="dice-pip" id="pip-1"></div>
+            <div class="dice-pip" id="pip-2"></div>
+            <div class="dice-pip" id="pip-3"></div>
+            <div class="dice-pip" id="pip-4"></div>
+            <div class="dice-pip" id="pip-5"></div>
+            <div class="dice-pip" id="pip-6"></div>
+            <div class="dice-pip" id="pip-7"></div>
+            <div class="dice-pip" id="pip-8"></div>
+          </div>
+
+          <div class="flex flex-col items-start min-w-0">
+            <span class="text-[11px] uppercase tracking-widest text-[#e6b3a3]">Giliran</span>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="turn-icon" class="text-3xl">👑</span>
+              <span id="turn-name" class="font-serif-luxury text-2xl font-semibold text-[#f3cf8a] truncate">Suami</span>
+            </div>
+            <span id="turn-pos" class="mt-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#9e2a47]/55 border border-[#e6b3a3]/30 text-[#fdf2f4]">
+              Kotak 1
+            </span>
+          </div>
+        </div>
+
+        <button id="btn-roll" type="button" class="btn-luxury w-full py-3.5 rounded-2xl text-lg tracking-wide flex items-center justify-center gap-2">
+          <span>🎲</span> <span>Lempar Dadu</span>
+        </button>
+      </div>
+
+      <div class="velvet-card rounded-3xl p-4">
+        <h2 class="text-xs uppercase tracking-[0.2em] text-[#e6b3a3] font-semibold mb-3">Progres Pasangan</h2>
+        <div id="players-status" class="space-y-2.5"></div>
+      </div>
+
+      <div class="velvet-card rounded-3xl p-4 hidden sm:block">
+        <h2 class="text-xs uppercase tracking-[0.2em] text-[#e6b3a3] font-semibold mb-2">Catatan Asmara</h2>
+        <ul id="game-log" class="luxury-scroll text-xs space-y-1.5 max-h-28 overflow-y-auto pr-1 text-[#fdf2f4]/75">
+          <li>Selamat datang di Ular Tangga Asmara.</li>
+        </ul>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- MODAL 1: SETUP PEMAIN (21+) -->
+  <div id="setup-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0408]/88 backdrop-blur-md">
+    <div class="velvet-card modal-pop rounded-[2rem] max-w-md w-full p-6 sm:p-8 text-center max-h-[94vh] overflow-y-auto luxury-scroll">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9e2a47]/55 border border-[#e6b3a3]/40 text-[11px] uppercase tracking-widest text-[#f3cf8a] font-semibold mb-3">
+        🔒 Khusus Pasangan Suami Istri (21+)
+      </div>
+      <h2 class="font-serif-luxury text-3xl sm:text-4xl font-semibold text-[#f3cf8a] mb-1">
+        Ular Tangga <span class="italic text-[#fdf2f4]">Asmara</span>
+      </h2>
+      <p class="text-xs sm:text-sm text-[#e6b3a3] mb-5 leading-relaxed">
+        Permainan romantis nan elegan untuk mempererat kehangatan, komunikasi, dan keintiman berdua.
+      </p>
+
+      <div class="text-left mb-3.5 p-3.5 rounded-2xl bg-black/25 border border-[#e6b3a3]/25">
+        <label for="input-p1" class="block text-[11px] uppercase tracking-widest text-[#e6b3a3] font-semibold mb-1.5">Nama Suami</label>
+        <input id="input-p1" type="text" value="Suami" maxlength="16"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#160811] border border-[#e6b3a3]/35 text-[#fdf2f4] font-semibold outline-none focus:border-[#f3cf8a] transition mb-2.5"
+          placeholder="Masukkan nama Suami..." />
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] text-[#fdf2f4]/65">Pilih Pion:</span>
+          <div class="flex gap-2" id="icons-p1"></div>
+        </div>
+      </div>
+
+      <div class="text-left mb-4 p-3.5 rounded-2xl bg-black/25 border border-[#e6b3a3]/25">
+        <label for="input-p2" class="block text-[11px] uppercase tracking-widest text-[#e6b3a3] font-semibold mb-1.5">Nama Istri</label>
+        <input id="input-p2" type="text" value="Istri" maxlength="16"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#160811] border border-[#e6b3a3]/35 text-[#fdf2f4] font-semibold outline-none focus:border-[#f3cf8a] transition mb-2.5"
+          placeholder="Masukkan nama Istri..." />
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] text-[#fdf2f4]/65">Pilih Pion:</span>
+          <div class="flex gap-2" id="icons-p2"></div>
+        </div>
+      </div>
+
+      <label class="flex items-center justify-center gap-2.5 text-xs text-[#fdf2f4]/85 mb-5 cursor-pointer select-none">
+        <input id="age-confirm" type="checkbox" checked class="w-4 h-4 accent-[#f3cf8a] rounded" />
+        <span>Kami berdua berusia <strong>21+ tahun</strong> &amp; pasangan sah.</span>
+      </label>
+
+      <button id="btn-start-game" type="button" class="btn-luxury w-full py-3.5 rounded-2xl text-lg tracking-wide">
+        Mulai Permainan 🌹
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: KARTU TANTANGAN -->
+  <div id="challenge-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0b0408]/88 backdrop-blur-md">
+    <div class="velvet-card modal-pop rounded-[2rem] max-w-md w-full p-6 sm:p-7 text-center max-h-[94vh] overflow-y-auto luxury-scroll border border-[#f3cf8a]/55">
+      <div class="flex items-center justify-between mb-3">
+        <span id="ch-category" class="text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-[#9e2a47]/55 border border-[#e6b3a3]/35 text-[#f3cf8a] font-semibold">
+          Posisi Kama Sutra
+        </span>
+        <span id="ch-intensity" class="text-sm font-semibold text-[#f3cf8a]">🔥🔥</span>
+      </div>
+
+      <div id="ch-illustration" class="illustration-frame my-3"></div>
+
+      <div id="ch-player-label" class="text-xs text-[#e6b3a3] font-medium mt-1">Giliran Suami</div>
+      <h3 id="ch-title" class="font-serif-luxury text-2xl sm:text-3xl font-semibold text-[#f3cf8a] leading-snug mt-0.5 mb-2">
+        The Lotus (Teratai)
+      </h3>
+
+      <p id="ch-desc" class="text-sm text-[#fdf2f4]/90 leading-relaxed mb-3"></p>
+
+      <div class="text-left p-3 rounded-2xl bg-black/30 border border-[#e6b3a3]/25 mb-4">
+        <div class="text-[10px] uppercase tracking-widest text-[#f3cf8a] font-semibold mb-1">💡 Tips Kenyamanan</div>
+        <p id="ch-tips" class="text-xs text-[#fdf2f4]/80 leading-relaxed"></p>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#9e2a47]/25 border border-[#e6b3a3]/25 mb-5">
+        <div class="text-left">
+          <div class="text-[10px] uppercase tracking-widest text-[#e6b3a3]">Timer Opsional</div>
+          <div id="ch-timer-display" class="font-serif-luxury text-2xl font-semibold text-[#f3cf8a] tracking-wider">02:00</div>
+        </div>
+        <div class="flex gap-1.5">
+          <button id="btn-timer-toggle" type="button" class="px-3.5 py-2 rounded-xl bg-[#f3cf8a]/20 hover:bg-[#f3cf8a]/30 border border-[#f3cf8a]/45 text-[#f3cf8a] text-xs font-bold transition">
+            ▶ Mulai
+          </button>
+          <button id="btn-timer-reset" type="button" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[#fdf2f4]/80 text-xs font-semibold transition" title="Reset Timer">
+            ↺
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-ch-complete" type="button" class="btn-luxury w-full py-3.5 rounded-2xl text-base tracking-wide">
+          Selesai Tantangan (+Bonus 1 Langkah) ✨
+        </button>
+        <button id="btn-ch-skip" type="button" class="btn-crimson w-full py-2.5 rounded-2xl text-sm font-semibold">
+          Lewati (Mundur 2 Langkah)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: GALERI KARTU -->
+  <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-[#0b0408]/90 backdrop-blur-md">
+    <div class="velvet-card modal-pop rounded-[2rem] max-w-5xl w-full p-5 sm:p-7 max-h-[92vh] flex flex-col border border-[#f3cf8a]/55">
+      <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#e6b3a3]/25">
+        <div>
+          <h2 class="font-serif-luxury text-2xl sm:text-3xl font-semibold text-[#f3cf8a]">Galeri Kartu Asmara</h2>
+          <p class="text-xs text-[#e6b3a3]">20 ilustrasi fine-art continuous line-art posisi Kama Sutra &amp; tantangan romantis</p>
+        </div>
+        <button id="btn-close-gallery" type="button" class="w-10 h-10 rounded-full velvet-card text-[#f3cf8a] font-bold hover:border-[#f3cf8a] transition flex items-center justify-center shrink-0">
+          ✕
+        </button>
+      </div>
+      <div id="gallery-grid" class="luxury-scroll overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: KEMENANGAN -->
+  <div id="win-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0b0408]/88 backdrop-blur-md">
+    <div class="velvet-card modal-pop rounded-[2rem] max-w-md w-full p-7 text-center border border-[#f3cf8a]/65">
+      <div class="text-5xl mb-2">👑🌹✨</div>
+      <div id="win-icon" class="text-6xl my-2">👑</div>
+      <h2 class="font-serif-luxury text-3xl font-semibold text-[#f3cf8a] mb-1">Selamat!</h2>
+      <p id="win-text" class="text-base font-semibold text-[#fdf2f4] mb-4">
+        Suami mencapai kotak 100 lebih dulu!
+      </p>
+
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-[#9e2a47]/45 to-black/35 border border-[#f3cf8a]/40 mb-6 text-center">
+        <div class="text-[11px] uppercase tracking-widest text-[#f3cf8a] font-semibold mb-1.5">🎁 Hadiah Pemenang</div>
+        <p class="text-xs sm:text-sm text-[#fdf2f4]/90 leading-relaxed">
+          Pemenang berhak memilih <strong>1 posisi Kama Sutra favorit</strong> dari galeri malam ini atau <strong>1 permintaan romantis spesial</strong> untuk pasangan.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-play-again" type="button" class="btn-luxury w-full py-3.5 rounded-2xl text-lg">
+          Main Lagi 🌹
+        </button>
+        <button id="btn-win-setup" type="button" class="btn-crimson w-full py-2.5 rounded-2xl text-sm font-semibold">
+          Ubah Nama / Pion
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var BOARD_SIZE = 100;
+
+      var LADDERS = {
+        4: 24,
+        14: 36,
+        28: 51,
+        41: 62,
+        53: 75,
+        68: 89
+      };
+
+      var SNAKES = {
+        26: 7,
+        39: 17,
+        48: 29,
+        65: 44,
+        78: 56,
+        96: 72
+      };
+
+      var CHALLENGE_CELLS = [
+        { cell: 6, icon: '💋' },
+        { cell: 11, icon: '✨' },
+        { cell: 18, icon: '🔥' },
+        { cell: 22, icon: '💋' },
+        { cell: 31, icon: '🔥' },
+        { cell: 34, icon: '✨' },
+        { cell: 43, icon: '🔥' },
+        { cell: 46, icon: '💋' },
+        { cell: 50, icon: '🔥' },
+        { cell: 55, icon: '✨' },
+        { cell: 59, icon: '🔥' },
+        { cell: 63, icon: '💋' },
+        { cell: 70, icon: '🔥' },
+        { cell: 74, icon: '✨' },
+        { cell: 81, icon: '🔥' },
+        { cell: 85, icon: '💋' },
+        { cell: 88, icon: '🔥' },
+        { cell: 92, icon: '✨' },
+        { cell: 98, icon: '🔥' }
+      ];
+
+      var CHALLENGE_MAP = {};
+      CHALLENGE_CELLS.forEach(function (item) {
+        CHALLENGE_MAP[item.cell] = item.icon;
+      });
+
+      var ASMARA_CHALLENGES = [
+        { id: 'lotus', title: 'The Lotus (Teratai)', category: 'Posisi Kama Sutra', intensity: 2, duration: 120, desc: 'Duduk berhadapan dengan saling memeluk erat dan menyatukan kehangatan tubuh serta napas.', tips: 'Pertahankan kontak mata lembut dan nikmati gerakan perlahan yang selaras.' },
+        { id: 'spooning', title: 'The Spooning (Sendok)', category: 'Posisi Kama Sutra', intensity: 1, duration: 120, desc: 'Berbaring menyamping dalam pelukan hangat dari belakang yang nyaman dan penuh rasa aman.', tips: 'Cocok untuk suasana santai dengan bisikan lembut di dekat telinga.' },
+        { id: 'missionary', title: 'The Missionary Classic', category: 'Posisi Kama Sutra', intensity: 2, duration: 120, desc: 'Posisi klasik paling intim dengan kontak mata mendalam dan pelukan erat sepanjang waktu.', tips: 'Selipkan bantal kecil di bawah pinggul untuk kenyamanan ekstra.' },
+        { id: 'cowgirl', title: 'The Cowgirl / Goddess', category: 'Posisi Kama Sutra', intensity: 3, duration: 120, desc: 'Pasangan berada di atas dengan kendali penuh atas ritme, sudut, dan kehangatan.', tips: 'Sandarkan tangan di bahu pasangan agar seimbang dan tetap saling menatap.' },
+        { id: 'reverse_cowgirl', title: 'The Reverse Cowgirl', category: 'Posisi Kama Sutra', intensity: 3, duration: 120, desc: 'Variasi posisi di atas dengan membelakangi untuk menghadirkan sudut dan sensasi baru.', tips: 'Jaga komunikasi dan bergeraklah perlahan agar tetap nyaman bagi keduanya.' },
+        { id: 'butterfly', title: 'The Butterfly (Kupu-kupu)', category: 'Posisi Kama Sutra', intensity: 3, duration: 120, desc: 'Berada di tepi ranjang dengan posisi sejajar yang memudahkan saling menatap dan memeluk.', tips: 'Pastikan tinggi tepi ranjang nyaman dan tumpuan punggung terasa santai.' },
+        { id: 'bridge', title: 'The Bridge (Jembatan)', category: 'Posisi Kama Sutra', intensity: 3, duration: 90, desc: 'Punggung melengkung lembut dengan saling menahan dan menyeimbangkan tubuh secara romantis.', tips: 'Lakukan sebatas kelenturan tubuh; utamakan kenyamanan bersama.' },
+        { id: 'chair', title: 'The Chair (Kursi Asmara)', category: 'Posisi Kama Sutra', intensity: 2, duration: 120, desc: 'Duduk nyaman di kursi kokoh sambil saling mendekap erat tanpa jarak.', tips: 'Pilih kursi tanpa sandaran tangan agar lebih leluasa saling memeluk.' },
+        { id: 'flatiron', title: 'The Flatiron (Datar)', category: 'Posisi Kama Sutra', intensity: 2, duration: 120, desc: 'Tengkurap rileks dengan bantal penyangga lembut di bawah pinggul untuk keintiman tenang.', tips: 'Nikmati kehangatan sentuhan telapak tangan di sepanjang punggung.' },
+        { id: 'scissor', title: 'The Scissor / X (Silang)', category: 'Posisi Kama Sutra', intensity: 2, duration: 120, desc: 'Berbaring santai dengan kaki saling menyilang lembut sambil saling memandang.', tips: 'Gerakan perlahan dan sentuhan jari lembut akan membuat suasana makin syahdu.' },
+        { id: 'standing', title: 'The Standing Embrace', category: 'Posisi Kama Sutra', intensity: 3, duration: 90, desc: 'Bersandar lembut di dinding dengan pelukan erat dan ciuman hangat penuh gairah.', tips: 'Pastikan pijakan kaki kokoh dan tidak licin demi kenyamanan.' },
+        { id: 'lazy_dog', title: 'The Lazy Dog (Santai)', category: 'Posisi Kama Sutra', intensity: 2, duration: 120, desc: 'Posisi santai dari belakang dengan bantuan bantal empuk di bawah pinggul agar rileks.', tips: 'Gunakan tumpukan bantal sesuai tinggi yang paling nyaman untuk berdua.' },
+        { id: 'side_by_side', title: 'The Side-by-Side', category: 'Posisi Kama Sutra', intensity: 1, duration: 120, desc: 'Berbaring santai berhadap-hadapan dengan tangan bebas saling membelai pipi dan rambut.', tips: 'Sangat cocok untuk memperpanjang momen romantis dan bercerita lembut.' },
+        { id: 'cradle', title: 'The Cradle (Buaian)', category: 'Posisi Kama Sutra', intensity: 2, duration: 120, desc: 'Duduk bersandar santai sambil mendekap erat pasangan seperti buaian yang hangat.', tips: 'Gunakan sandaran bantal tebal di belakang punggung agar makin nyaman.' },
+        { id: 'waterfall', title: 'The Waterfall (Air Terjun)', category: 'Posisi Kama Sutra', intensity: 3, duration: 90, desc: 'Posisi santai yang mengalir lembut penuh gairah dan saling memanjakan.', tips: 'Atur napas perlahan dan fokus pada kehangatan sentuhan serta irama.' },
+        { id: 'arch', title: 'The Arch (Lengkungan)', category: 'Posisi Kama Sutra', intensity: 3, duration: 90, desc: 'Fleksibel dan intim dengan lengkungan tubuh lembut yang saling mengikuti.', tips: 'Letakkan bantal lembut di punggung bawah untuk menopang lengkungan.' },
+        { id: 'pretzel', title: 'The Pretzel (Pelukan Erat)', category: 'Posisi Kama Sutra', intensity: 2, duration: 120, desc: 'Posisi menyamping dengan kaki saling mengunci erat sehingga kedua wajah tetap dekat.', tips: 'Pertahankan dekapan dan ciuman lembut agar suasana terasa sangat intim.' },
+        { id: 'magic_mountain', title: 'The Magic Mountain', category: 'Posisi Kama Sutra', intensity: 2, duration: 120, desc: 'Bertumpu pada susunan bantal empuk untuk menciptakan sudut yang sangat intim.', tips: 'Atur ketinggian bantal bersama sampai menemukan sudut paling pas.' },
+        { id: 'massage', title: 'Pijat Bahu & Leher Lembut', category: 'Tantangan Pemanasan', intensity: 1, duration: 120, desc: 'Berikan pijatan lembut di bahu, tengkuk, dan leher pasangan selama 2 menit.', tips: 'Gunakan sentuhan perlahan dan fokus pada titik yang terasa tegang.' },
+        { id: 'whisper', title: 'Bisikan Tiga Alasan Cinta', category: 'Tantangan Romantis', intensity: 1, duration: 60, desc: 'Bisikkan di telinga pasangan 3 hal yang paling membuatmu jatuh cinta malam ini.', tips: 'Tatap matanya sesudahnya dan akhiri dengan ciuman lembut di kening.' }
+      ];
+
+      var ICON_CHOICES = ['👑', '💍', '🌹', '❤️'];
+      var DICE_PIPS = {
+        1: [4],
+        2: [0, 8],
+        3: [0, 4, 8],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8]
+      };
+
+      var selectedIconP1 = '👑';
+      var selectedIconP2 = '🌹';
+      var players = [
+        { id: 0, name: 'Suami', icon: '👑', color: '#f3cf8a', pos: 1 },
+        { id: 1, name: 'Istri', icon: '🌹', color: '#e6b3a3', pos: 1 }
+      ];
+      var currentIdx = 0;
+      var isAnimating = false;
+      var gameOver = false;
+
+      var timerInterval = null;
+      var timerRemaining = 120;
+      var timerDefault = 120;
+      var timerRunning = false;
+      var challengeResolver = null;
+
+      var soundEnabled = true;
+      var audioCtx = null;
+      var petalFrameId = null;
+
+      function getEl(id) {
+        return document.getElementById(id);
+      }
+
+      function getChallengeIllustrationSVG(id, suffix) {
+        var uid = id + '_' + (suffix || 'm');
+        var arts = {
+          lotus: '<path d="M160 156 C125 140 112 108 135 86 C148 98 156 122 160 156 Z M160 156 C195 140 208 108 185 86 C172 98 164 122 160 156 Z" /><path d="M160 158 C108 152 88 124 102 100 C122 108 144 128 160 158 Z M160 158 C212 152 232 124 218 100 C198 108 176 128 160 158 Z" opacity="0.65"/><circle cx="144" cy="64" r="13"/><circle cx="176" cy="64" r="13"/><path d="M138 78 C126 98 130 124 160 132 C190 124 194 98 182 78" /><path d="M142 96 C152 110 168 110 178 96" stroke="#f3cf8a"/>',
+          spooning: '<path d="M58 142 Q160 156 262 142" opacity="0.45"/><circle cx="96" cy="96" r="14"/><circle cx="122" cy="100" r="12"/><path d="M90 110 C120 82 178 88 228 120 C240 128 248 134 252 140" /><path d="M118 114 C146 98 192 106 232 132" stroke="#f3cf8a"/><path d="M128 118 C150 130 176 132 198 122" /><path d="M222 50 A16 16 0 1 0 242 70 A12 12 0 1 1 222 50 Z" stroke="#f3cf8a" stroke-width="1.6"/>',
+          missionary: '<path d="M48 146 L272 146" opacity="0.4"/><circle cx="118" cy="118" r="12"/><path d="M108 132 C142 136 188 138 240 130" /><circle cx="126" cy="78" r="13"/><path d="M114 92 C122 108 148 112 190 112 C214 112 232 120 246 136" stroke="#f3cf8a"/><path d="M138 94 C150 108 164 112 176 106" /><path d="M160 44 C156 36 144 38 146 48 C148 56 160 63 160 63 C160 63 172 56 174 48 C176 38 164 36 160 44 Z" stroke="#f3cf8a" stroke-width="1.6"/>',
+          cowgirl: '<path d="M48 148 L272 148" opacity="0.4"/><circle cx="102" cy="126" r="12"/><path d="M114 134 C152 138 206 138 250 136" /><circle cx="164" cy="56" r="13"/><path d="M164 69 C152 88 146 112 152 132" stroke="#f3cf8a"/><path d="M164 69 C178 88 186 112 180 132" stroke="#f3cf8a"/><path d="M150 86 L124 126" /><path d="M144 40 L152 28 L164 38 L176 28 L184 40" stroke="#f3cf8a" stroke-width="1.8"/>',
+          reverse_cowgirl: '<path d="M48 148 L272 148" opacity="0.4"/><circle cx="222" cy="126" r="12"/><path d="M68 136 C114 138 168 138 210 134" /><circle cx="156" cy="56" r="13"/><path d="M156 69 C168 88 172 112 164 132" stroke="#f3cf8a"/><path d="M156 69 C140 90 134 114 146 132" stroke="#f3cf8a"/><path d="M156 30 L158 38 L166 40 L158 42 L156 50 L154 42 L146 40 L154 38 Z" stroke="#f3cf8a" stroke-width="1.4"/>',
+          butterfly: '<path d="M160 66 L160 144" opacity="0.55"/><path d="M160 98 C122 50 68 62 84 106 C94 132 132 126 160 108" stroke="#f3cf8a"/><path d="M160 98 C198 50 252 62 236 106 C226 132 188 126 160 108" stroke="#f3cf8a"/><path d="M160 108 C126 118 106 146 128 156 C144 162 156 140 160 120" /><path d="M160 108 C194 118 214 146 192 156 C176 162 164 140 160 120" />',
+          bridge: '<path d="M48 148 L272 148" opacity="0.4"/><path d="M74 146 C92 78 228 78 246 146" stroke="#f3cf8a" stroke-width="2.4"/><path d="M98 146 C116 98 204 98 222 146" opacity="0.65"/><circle cx="88" cy="116" r="10"/><circle cx="232" cy="116" r="10"/>',
+          chair: '<path d="M108 56 L108 152 M108 118 L188 118 L188 152" opacity="0.65"/><circle cx="134" cy="68" r="12"/><circle cx="164" cy="72" r="12"/><path d="M126 82 C126 106 144 114 178 114" /><path d="M168 84 C156 96 144 102 128 96" stroke="#f3cf8a"/><path d="M156 84 C166 102 164 124 178 148" stroke="#f3cf8a"/>',
+          flatiron: '<path d="M46 146 L274 146" opacity="0.4"/><path d="M76 138 Q160 120 244 138" opacity="0.6"/><circle cx="96" cy="118" r="12"/><circle cx="116" cy="96" r="12"/><path d="M108 124 C146 122 192 126 238 134" /><path d="M126 104 C158 106 198 116 234 130" stroke="#f3cf8a"/>',
+          scissor: '<path d="M64 138 C118 112 202 68 256 122" stroke="#f3cf8a"/><path d="M64 78 C118 104 202 148 256 94" /><circle cx="88" cy="72" r="12"/><circle cx="232" cy="134" r="12"/><circle cx="160" cy="108" r="18" opacity="0.45" stroke-dasharray="4 4"/>',
+          standing: '<path d="M104 34 L104 156" opacity="0.5"/><circle cx="142" cy="60" r="13"/><circle cx="166" cy="62" r="12"/><path d="M132 74 C128 104 132 132 138 156" /><path d="M174 74 C180 104 176 132 170 156" stroke="#f3cf8a"/><path d="M136 86 C152 94 166 94 178 86" stroke="#f3cf8a"/>',
+          lazy_dog: '<path d="M48 148 L272 148" opacity="0.4"/><ellipse cx="148" cy="136" rx="34" ry="11" opacity="0.5"/><circle cx="104" cy="116" r="12"/><path d="M116 118 C144 96 176 96 202 126" stroke="#f3cf8a"/><circle cx="176" cy="76" r="12"/><path d="M176 88 C182 104 196 116 220 128" />',
+          side_by_side: '<path d="M52 144 L268 144" opacity="0.4"/><circle cx="122" cy="76" r="13"/><circle cx="198" cy="76" r="13"/><path d="M118 90 C102 112 106 134 128 144" /><path d="M202 90 C218 112 214 134 192 144" stroke="#f3cf8a"/><path d="M134 94 C150 108 170 108 186 94" stroke="#f3cf8a"/>',
+          cradle: '<path d="M84 124 C126 160 194 160 236 124" opacity="0.65" stroke="#f3cf8a"/><circle cx="128" cy="74" r="13"/><circle cx="164" cy="82" r="12"/><path d="M114 88 C98 112 118 138 164 138 C206 138 222 114 198 92" /><path d="M134 94 C146 112 172 116 190 104" stroke="#f3cf8a"/>',
+          waterfall: '<path d="M68 62 C110 62 128 96 134 148" stroke="#f3cf8a"/><path d="M84 62 C126 62 144 96 150 148" opacity="0.65"/><path d="M100 62 C142 62 160 96 166 148" stroke="#f3cf8a"/><path d="M196 148 C196 108 214 82 246 82" /><circle cx="192" cy="64" r="12"/><circle cx="144" cy="52" r="11"/>',
+          arch: '<path d="M68 148 C96 62 224 62 252 148" stroke="#f3cf8a"/><path d="M98 148 C122 86 198 86 222 148" /><path d="M160 46 A20 20 0 1 0 182 66 A15 15 0 1 1 160 46 Z" stroke="#f3cf8a" stroke-width="1.6"/>',
+          pretzel: '<path d="M160 108 C122 52 72 86 98 124 C118 152 160 126 160 108 C160 90 202 64 222 92 C248 130 198 164 160 108 Z" stroke="#f3cf8a"/><circle cx="136" cy="70" r="11"/><circle cx="184" cy="70" r="11"/>',
+          magic_mountain: '<path d="M44 148 L276 148" opacity="0.4"/><path d="M56 148 L128 74 L192 148" stroke="#f3cf8a"/><path d="M132 148 L194 86 L262 148" opacity="0.7"/><circle cx="128" cy="54" r="12"/><circle cx="194" cy="68" r="11"/>',
+          massage: '<circle cx="160" cy="64" r="15"/><path d="M104 146 C108 106 130 88 160 88 C190 88 212 106 216 146" /><path d="M98 102 C112 96 126 92 138 98" stroke="#f3cf8a" stroke-width="2.6"/><path d="M222 102 C208 96 194 92 182 98" stroke="#f3cf8a" stroke-width="2.6"/>',
+          whisper: '<circle cx="128" cy="84" r="20"/><circle cx="192" cy="84" r="20" stroke="#f3cf8a"/><path d="M148 84 Q160 76 172 84" stroke="#f3cf8a"/><path d="M102 146 C106 118 122 108 140 108" /><path d="M218 146 C214 118 198 108 180 108" stroke="#f3cf8a"/><path d="M160 36 C156 29 147 31 149 39 C151 45 160 51 160 51 C160 51 169 45 171 39 C173 31 164 29 160 36 Z" stroke="#f3cf8a" stroke-width="1.6"/>'
+        };
+        var pathBody = arts[id] || arts.lotus;
+        return (
+          '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs>' +
+              '<linearGradient id="sg_' + uid + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                '<stop offset="0%" stop-color="#f3cf8a"/>' +
+                '<stop offset="100%" stop-color="#e6b3a3"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<rect x="10" y="10" width="300" height="160" rx="18" fill="none" stroke="rgba(243,207,138,0.28)" stroke-width="1"/>' +
+            '<rect x="16" y="16" width="288" height="148" rx="14" fill="none" stroke="rgba(230,179,163,0.16)" stroke-width="0.8"/>' +
+            '<circle cx="34" cy="34" r="1.6" fill="#f3cf8a" opacity="0.65"/>' +
+            '<circle cx="286" cy="34" r="1.6" fill="#f3cf8a" opacity="0.65"/>' +
+            '<g fill="none" stroke="url(#sg_' + uid + ')" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+              pathBody +
+            '</g>' +
+          '</svg>'
+        );
+      }
+
+      /* AUDIO AMAN */
+      function initAudio() {
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      function playChime(freq, duration, volume, delay, type) {
+        if (!soundEnabled || !audioCtx) return;
+        try {
+          var now = audioCtx.currentTime + (delay || 0);
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(volume || 0.08, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (duration || 0.2));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + (duration || 0.2) + 0.03);
+        } catch (e) {}
+      }
+
+      function toggleSound() {
+        soundEnabled = !soundEnabled;
+        getEl('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        var label = getEl('sound-label');
+        if (label) label.textContent = soundEnabled ? 'Suara' : 'Mati';
+        if (soundEnabled) {
+          initAudio();
+          playChime(523.25, 0.14, 0.07, 0, 'sine');
+        }
+      }
+
+      /* KOORDINAT & PAPAN */
+      function getCellRowCol(num) {
+        var idx = num - 1;
+        var rowFromBottom = Math.floor(idx / 10);
+        var row = 9 - rowFromBottom;
+        var col = idx % 10;
+        if (rowFromBottom % 2 === 1) col = 9 - col;
+        return { row: row, col: col };
+      }
+
+      function getCellCenterPercent(num) {
+        var rc = getCellRowCol(num);
+        return { x: (rc.col + 0.5) * 10, y: (rc.row + 0.5) * 10 };
+      }
+
+      function renderBoard() {
+        var grid = getEl('board-grid');
+        grid.innerHTML = '';
+        for (var r = 0; r < 10; r++) {
+          var rowFromBottom = 9 - r;
+          for (var c = 0; c < 10; c++) {
+            var isReversed = rowFromBottom % 2 === 1;
+            var colNum = isReversed ? (9 - c) : c;
+            var cellNum = rowFromBottom * 10 + colNum + 1;
+
+            var cell = document.createElement('div');
+            cell.className = 'cell ' + ((r + c) % 2 === 0 ? 'cell-even' : 'cell-odd');
+            if (cellNum === 1) cell.classList.add('cell-start');
+            if (cellNum === 100) cell.classList.add('cell-finish');
+
+            var numSpan = document.createElement('span');
+            numSpan.textContent = String(cellNum);
+            cell.appendChild(numSpan);
+
+            if (cellNum === 100) {
+              var crown = document.createElement('span');
+              crown.textContent = '👑';
+              crown.className = 'absolute inset-0 flex items-center justify-center text-lg sm:text-2xl pt-2';
+              cell.appendChild(crown);
+            } else if (cellNum === 1) {
+              var rose = document.createElement('span');
+              rose.textContent = '🌹';
+              rose.className = 'absolute right-1 bottom-0.5 text-xs sm:text-base opacity-85';
+              cell.appendChild(rose);
+            } else if (CHALLENGE_MAP[cellNum]) {
+              cell.classList.add('cell-challenge');
+              var badge = document.createElement('span');
+              badge.className = 'challenge-pulse';
+              badge.textContent = CHALLENGE_MAP[cellNum];
+              cell.appendChild(badge);
+            }
+            grid.appendChild(cell);
+          }
+        }
+        drawSVG();
+      }
+
+      function drawSVG() {
+        var svg = getEl('board-svg');
+        svg.innerHTML = '';
+        var ns = 'http://www.w3.org/2000/svg';
+
+        var defs = document.createElementNS(ns, 'defs');
+        defs.innerHTML =
+          '<linearGradient id="goldLadder" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#fff3c4"/>' +
+            '<stop offset="50%" stop-color="#f3cf8a"/>' +
+            '<stop offset="100%" stop-color="#b8804a"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="crimsonRibbon" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="#e04f75"/>' +
+            '<stop offset="50%" stop-color="#9e2a47"/>' +
+            '<stop offset="100%" stop-color="#5e1629"/>' +
+          '</linearGradient>';
+        svg.appendChild(defs);
+
+        Object.keys(LADDERS).forEach(function (startStr) {
+          var endStr = LADDERS[startStr];
+          var s = getCellCenterPercent(Number(startStr));
+          var e = getCellCenterPercent(Number(endStr));
+          var x1 = s.x * 10, y1 = s.y * 10;
+          var x2 = e.x * 10, y2 = e.y * 10;
+          var dx = x2 - x1, dy = y2 - y1;
+          var len = Math.hypot(dx, dy);
+          var angle = Math.atan2(dy, dx);
+          var px = -Math.sin(angle) * 16;
+          var py = Math.cos(angle) * 16;
+
+          var g = document.createElementNS(ns, 'g');
+          g.setAttribute('opacity', '0.88');
+          var steps = Math.max(4, Math.floor(len / 52));
+          for (var i = 1; i < steps; i++) {
+            var t = i / steps;
+            var rx = x1 + dx * t;
+            var ry = y1 + dy * t;
+            var rung = document.createElementNS(ns, 'line');
+            rung.setAttribute('x1', rx - px);
+            rung.setAttribute('y1', ry - py);
+            rung.setAttribute('x2', rx + px);
+            rung.setAttribute('y2', ry + py);
+            rung.setAttribute('stroke', 'url(#goldLadder)');
+            rung.setAttribute('stroke-width', '7');
+            rung.setAttribute('stroke-linecap', 'round');
+            g.appendChild(rung);
+          }
+          [-1, 1].forEach(function (side) {
+            var rail = document.createElementNS(ns, 'line');
+            rail.setAttribute('x1', x1 + side * px);
+            rail.setAttribute('y1', y1 + side * py);
+            rail.setAttribute('x2', x2 + side * px);
+            rail.setAttribute('y2', y2 + side * py);
+            rail.setAttribute('stroke', 'url(#goldLadder)');
+            rail.setAttribute('stroke-width', '9');
+            rail.setAttribute('stroke-linecap', 'round');
+            g.appendChild(rail);
+          });
+          svg.appendChild(g);
+        });
+
+        Object.keys(SNAKES).forEach(function (headStr, idx) {
+          var tailStr = SNAKES[headStr];
+          var h = getCellCenterPercent(Number(headStr));
+          var t = getCellCenterPercent(Number(tailStr));
+          var x1 = h.x * 10, y1 = h.y * 10;
+          var x2 = t.x * 10, y2 = t.y * 10;
+          var dir = idx % 2 === 0 ? 1 : -1;
+          var midX = (x1 + x2) / 2;
+          var d = 'M ' + x1 + ' ' + y1 + ' C ' + (midX + dir * 75) + ' ' + (y1 + (y2 - y1) * 0.25) + ', ' + (midX - dir * 75) + ' ' + (y1 + (y2 - y1) * 0.75) + ', ' + x2 + ' ' + y2;
+
+          var g = document.createElementNS(ns, 'g');
+          g.setAttribute('opacity', '0.92');
+
+          var shadow = document.createElementNS(ns, 'path');
+          shadow.setAttribute('d', d);
+          shadow.setAttribute('fill', 'none');
+          shadow.setAttribute('stroke', 'rgba(0,0,0,0.45)');
+          shadow.setAttribute('stroke-width', '22');
+          shadow.setAttribute('stroke-linecap', 'round');
+          g.appendChild(shadow);
+
+          var body = document.createElementNS(ns, 'path');
+          body.setAttribute('d', d);
+          body.setAttribute('fill', 'none');
+          body.setAttribute('stroke', 'url(#crimsonRibbon)');
+          body.setAttribute('stroke-width', '16');
+          body.setAttribute('stroke-linecap', 'round');
+          g.appendChild(body);
+
+          var shimmer = document.createElementNS(ns, 'path');
+          shimmer.setAttribute('d', d);
+          shimmer.setAttribute('fill', 'none');
+          shimmer.setAttribute('stroke', 'rgba(243,207,138,0.55)');
+          shimmer.setAttribute('stroke-width', '3.5');
+          shimmer.setAttribute('stroke-dasharray', '12 16');
+          shimmer.setAttribute('stroke-linecap', 'round');
+          g.appendChild(shimmer);
+
+          var knot = document.createElementNS(ns, 'circle');
+          knot.setAttribute('cx', x1);
+          knot.setAttribute('cy', y1);
+          knot.setAttribute('r', '13');
+          knot.setAttribute('fill', '#c93b5e');
+          knot.setAttribute('stroke', '#f3cf8a');
+          knot.setAttribute('stroke-width', '3');
+          g.appendChild(knot);
+
+          svg.appendChild(g);
+        });
+      }
+
+      /* SETUP & PEMAIN */
+      function renderIconSelectors() {
+        function fill(id, selected, onPick) {
+          var box = getEl(id);
+          box.innerHTML = '';
+          ICON_CHOICES.forEach(function (icon) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'icon-option w-10 h-10 rounded-xl text-xl flex items-center justify-center' + (icon === selected ? ' selected' : '');
+            btn.textContent = icon;
+            btn.addEventListener('click', function () {
+              onPick(icon);
+            });
+            box.appendChild(btn);
+          });
+        }
+        fill('icons-p1', selectedIconP1, function (ic) {
+          selectedIconP1 = ic;
+          renderIconSelectors();
+        });
+        fill('icons-p2', selectedIconP2, function (ic) {
+          selectedIconP2 = ic;
+          renderIconSelectors();
+        });
+      }
+
+      function hideModal(id) {
+        var el = getEl(id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      }
+
+      function showModal(id) {
+        var el = getEl(id);
+        if (el) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        }
+      }
+
+      function startGame() {
+        initAudio();
+        var n1 = (getEl('input-p1').value || '').trim() || 'Suami';
+        var n2 = (getEl('input-p2').value || '').trim() || 'Istri';
+
+        players = [
+          { id: 0, name: n1, icon: selectedIconP1, color: '#f3cf8a', pos: 1 },
+          { id: 1, name: n2, icon: selectedIconP2, color: '#e6b3a3', pos: 1 }
+        ];
+        currentIdx = 0;
+        isAnimating = false;
+        gameOver = false;
+
+        hideModal('setup-modal');
+        hideModal('win-modal');
+        hideModal('challenge-modal');
+        hideModal('gallery-modal');
+
+        getEl('game-log').innerHTML = '';
+        addLog('Malam dimulai untuk ' + n1 + ' ' + selectedIconP1 + ' & ' + n2 + ' ' + selectedIconP2 + '.');
+
+        renderTokens();
+        updateUI();
+        setDiceFace(1);
+        setStatus('Giliran ' + players[0].name + ' melempar dadu 🎲');
+        playChime(261.63, 0.5, 0.06, 0, 'sine');
+        playChime(329.63, 0.5, 0.06, 0.07, 'sine');
+        playChime(392.00, 0.6, 0.06, 0.14, 'sine');
+      }
+
+      function openSetupModal() {
+        stopPetals();
+        clearChallengeTimer();
+        hideModal('win-modal');
+        hideModal('challenge-modal');
+        hideModal('gallery-modal');
+        showModal('setup-modal');
+      }
+
+      function renderTokens() {
+        var layer = getEl('tokens-layer');
+        layer.innerHTML = '';
+        players.forEach(function (p) {
+          var tok = document.createElement('div');
+          tok.id = 'token-' + p.id;
+          tok.className = 'player-token';
+          tok.style.borderColor = p.color;
+          tok.textContent = p.icon;
+          layer.appendChild(tok);
+        });
+        repositionTokens();
+      }
+
+      function repositionTokens() {
+        var sameCell = players.length === 2 && players[0].pos === players[1].pos;
+        players.forEach(function (p, idx) {
+          var el = getEl('token-' + p.id);
+          if (!el) return;
+          var center = getCellCenterPercent(p.pos);
+          var ox = sameCell ? (idx === 0 ? -1.9 : 1.9) : 0;
+          var oy = sameCell ? (idx === 0 ? -1.2 : 1.4) : 0;
+          el.style.left = (center.x + ox) + '%';
+          el.style.top = (center.y + oy) + '%';
+          el.classList.toggle('active-glow', idx === currentIdx && !gameOver);
+        });
+      }
+
+      function updateUI() {
+        var cur = players[currentIdx];
+        getEl('turn-icon').textContent = cur.icon;
+        getEl('turn-name').textContent = cur.name;
+        getEl('turn-pos').textContent = 'Kotak ' + cur.pos;
+
+        var disabled = isAnimating || gameOver;
+        getEl('btn-roll').disabled = disabled;
+        getEl('dice-box').classList.toggle('disabled', disabled);
+
+        var list = getEl('players-status');
+        list.innerHTML = '';
+        players.forEach(function (p, idx) {
+          var active = idx === currentIdx && !gameOver;
+          var card = document.createElement('div');
+          card.className = 'p-3 rounded-2xl border transition-all ' + (active ? 'bg-[#9e2a47]/35 border-[#f3cf8a]/65 shadow-md' : 'bg-black/25 border-[#e6b3a3]/20 opacity-80');
+          card.innerHTML =
+            '<div class="flex items-center justify-between mb-1.5">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<span class="text-xl">' + p.icon + '</span>' +
+                '<span class="font-semibold text-sm text-[#fdf2f4] truncate">' + p.name + '</span>' +
+              '</div>' +
+              '<span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-black/40 text-[#f3cf8a]">#' + p.pos + '</span>' +
+            '</div>' +
+            '<div class="w-full h-1.5 bg-black/45 rounded-full overflow-hidden">' +
+              '<div class="h-full rounded-full transition-all duration-300" style="width:' + Math.min(100, p.pos) + '%; background:linear-gradient(90deg, #9e2a47, ' + p.color + ');"></div>' +
+            '</div>';
+          list.appendChild(card);
+        });
+      }
+
+      function setStatus(text) {
+        getEl('status-message').textContent = text;
+      }
+
+      function addLog(text) {
+        var ul = getEl('game-log');
+        var li = document.createElement('li');
+        li.textContent = text;
+        ul.prepend(li);
+        while (ul.children.length > 20) ul.removeChild(ul.lastChild);
+      }
+
+      function setDiceFace(val) {
+        var show = DICE_PIPS[val] || [4];
+        for (var i = 0; i < 9; i++) {
+          getEl('pip-' + i).classList.toggle('show', show.indexOf(i) !== -1);
+        }
+      }
+
+      function sleep(ms) {
+        return new Promise(function (resolve) {
+          setTimeout(resolve, ms);
+        });
+      }
+
+      /* MEKANIK DADU & PERGERAKAN */
+      async function handleRoll() {
+        if (isAnimating || gameOver) return;
+        initAudio();
+        isAnimating = true;
+        updateUI();
+
+        var player = players[currentIdx];
+        var diceBox = getEl('dice-box');
+
+        setStatus(player.name + ' melempar dadu... ✨');
+        diceBox.classList.add('dice-rolling');
+
+        for (var i = 0; i < 8; i++) {
+          setDiceFace(Math.floor(Math.random() * 6) + 1);
+          playChime(280 + Math.random() * 180, 0.08, 0.05, 0, 'triangle');
+          await sleep(80);
+        }
+
+        var roll = Math.floor(Math.random() * 6) + 1;
+        diceBox.classList.remove('dice-rolling');
+        setDiceFace(roll);
+
+        addLog(player.icon + ' ' + player.name + ' mendapat angka ' + roll + '.');
+        setStatus(player.name + ' mendapat angka ' + roll);
+        await sleep(300);
+
+        await movePlayerSteps(player, roll);
+        await checkSnakesOrLadders(player);
+
+        if (CHALLENGE_MAP[player.pos] && player.pos < BOARD_SIZE) {
+          setStatus(player.name + ' berhenti di Kotak Tantangan! 🔥');
+          await sleep(260);
+          var completed = await openChallengeModal(player);
+          if (completed) {
+            addLog('✨ ' + player.name + ' selesai tantangan (+1 langkah).');
+            setStatus('Luar biasa! ' + player.name + ' maju bonus 1 langkah ✨');
+            await movePlayerSteps(player, 1);
+            await checkSnakesOrLadders(player);
+          } else {
+            addLog('↩️ ' + player.name + ' melewati tantangan (-2 langkah).');
+            setStatus(player.name + ' melewati tantangan, mundur 2 langkah');
+            await movePlayerSteps(player, -2);
+            await checkSnakesOrLadders(player);
+          }
+        }
+
+        if (player.pos === BOARD_SIZE) {
+          gameOver = true;
+          isAnimating = false;
+          updateUI();
+          showWinModal(player);
+          return;
+        }
+
+        if (roll === 6) {
+          setStatus('Angka 6! ' + player.name + ' lempar lagi 💋');
+          addLog('🎁 ' + player.name + ' dapat bonus lempar lagi.');
+        } else {
+          currentIdx = (currentIdx + 1) % players.length;
+          setStatus('Giliran ' + players[currentIdx].name + ' melempar dadu 🎲');
+        }
+
+        isAnimating = false;
+        repositionTokens();
+        updateUI();
+      }
+
+      async function movePlayerSteps(player, delta) {
+        var token = getEl('token-' + player.id);
+        var path = [];
+        var p;
+
+        if (delta > 0) {
+          var target = player.pos + delta;
+          if (target <= BOARD_SIZE) {
+            for (p = player.pos + 1; p <= target; p++) path.push(p);
+          } else {
+            for (p = player.pos + 1; p <= BOARD_SIZE; p++) path.push(p);
+            var bounce = BOARD_SIZE - (target - BOARD_SIZE);
+            for (p = BOARD_SIZE - 1; p >= bounce; p--) path.push(p);
+            setStatus('Kelebihan dari 100, memantul mundur ↩️');
+          }
+        } else if (delta < 0) {
+          var minTarget = Math.max(1, player.pos + delta);
+          for (p = player.pos - 1; p >= minTarget; p--) path.push(p);
+        }
+
+        for (var i = 0; i < path.length; i++) {
+          player.pos = path[i];
+          repositionTokens();
+          if (token) {
+            token.classList.remove('hopping');
+            void token.offsetWidth;
+            token.classList.add('hopping');
+          }
+          playChime(392, 0.12, 0.06, 0, 'sine');
+          updateUI();
+          await sleep(220);
+        }
+      }
+
+      async function checkSnakesOrLadders(player) {
+        var token = getEl('token-' + player.id);
+        if (LADDERS[player.pos]) {
+          var up = LADDERS[player.pos];
+          setStatus('Romantis! ' + player.name + ' naik tangga ke ' + up + ' ✨');
+          addLog('🪜 ' + player.name + ' naik tangga: ' + player.pos + ' → ' + up);
+          [392, 493.88, 587.33, 783.99].forEach(function (n, idx) {
+            playChime(n, 0.3, 0.07, idx * 0.08, 'sine');
+          });
+          await sleep(240);
+          if (token) token.classList.add('sliding');
+          player.pos = up;
+          repositionTokens();
+          updateUI();
+          await sleep(740);
+          if (token) token.classList.remove('sliding');
+        } else if (SNAKES[player.pos]) {
+          var down = SNAKES[player.pos];
+          setStatus('Ups! ' + player.name + ' meluncur ke ' + down + ' 💋');
+          addLog('🎀 ' + player.name + ' turun pita: ' + player.pos + ' → ' + down);
+          [440, 392, 329.63, 261.63].forEach(function (n, idx) {
+            playChime(n, 0.25, 0.06, idx * 0.09, 'triangle');
+          });
+          await sleep(240);
+          if (token) token.classList.add('sliding');
+          player.pos = down;
+          repositionTokens();
+          updateUI();
+          await sleep(740);
+          if (token) token.classList.remove('sliding');
+        }
+      }
+
+      /* TANTANGAN & TIMER */
+      function formatTime(sec) {
+        var m = String(Math.floor(sec / 60)).padStart(2, '0');
+        var s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function openChallengeModal(player) {
+        return new Promise(function (resolve) {
+          challengeResolver = resolve;
+          var ch = ASMARA_CHALLENGES[Math.floor(Math.random() * ASMARA_CHALLENGES.length)];
+
+          getEl('ch-category').textContent = ch.category;
+          getEl('ch-intensity').textContent = '🔥'.repeat(ch.intensity);
+          getEl('ch-illustration').innerHTML = getChallengeIllustrationSVG(ch.id, 'modal');
+          getEl('ch-player-label').textContent = player.icon + ' Giliran ' + player.name;
+          getEl('ch-title').textContent = ch.title;
+          getEl('ch-desc').textContent = ch.desc;
+          getEl('ch-tips').textContent = ch.tips;
+
+          timerDefault = ch.duration || 120;
+          resetChallengeTimer();
+          showModal('challenge-modal');
+          playChime(261.63, 0.65, 0.07, 0, 'sine');
+          playChime(329.63, 0.65, 0.06, 0.08, 'sine');
+          playChime(392.00, 0.65, 0.06, 0.16, 'sine');
+        });
+      }
+
+      function toggleChallengeTimer() {
+        initAudio();
+        var btn = getEl('btn-timer-toggle');
+        if (timerRunning) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerRunning = false;
+          btn.textContent = '▶ Lanjut';
+        } else {
+          if (timerRemaining <= 0) timerRemaining = timerDefault;
+          timerRunning = true;
+          btn.textContent = '⏸ Jeda';
+          timerInterval = setInterval(function () {
+            timerRemaining--;
+            getEl('ch-timer-display').textContent = formatTime(Math.max(0, timerRemaining));
+            if (timerRemaining <= 0) {
+              clearChallengeTimer();
+              btn.textContent = '▶ Mulai';
+              playChime(659.25, 0.35, 0.08, 0, 'sine');
+              playChime(880, 0.45, 0.08, 0.16, 'sine');
+            }
+          }, 1000);
+        }
+      }
+
+      function clearChallengeTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerRunning = false;
+      }
+
+      function resetChallengeTimer() {
+        clearChallengeTimer();
+        timerRemaining = timerDefault;
+        getEl('ch-timer-display').textContent = formatTime(timerRemaining);
+        getEl('btn-timer-toggle').textContent = '▶ Mulai';
+      }
+
+      function resolveChallenge(completed) {
+        clearChallengeTimer();
+        hideModal('challenge-modal');
+        if (challengeResolver) {
+          var fn = challengeResolver;
+          challengeResolver = null;
+          fn(completed);
+        }
+      }
+
+      /* GALERI */
+      function openGalleryModal() {
+        var grid = getEl('gallery-grid');
+        grid.innerHTML = '';
+        ASMARA_CHALLENGES.forEach(function (ch, idx) {
+          var card = document.createElement('div');
+          card.className = 'p-3.5 rounded-2xl bg-black/30 border border-[#e6b3a3]/28 hover:border-[#f3cf8a]/60 transition flex flex-col gap-2';
+          card.innerHTML =
+            '<div class="gallery-art-box">' + getChallengeIllustrationSVG(ch.id, 'g' + idx) + '</div>' +
+            '<div class="flex items-center justify-between gap-2 pt-1">' +
+              '<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#9e2a47]/45 border border-[#e6b3a3]/30 text-[#f3cf8a] font-semibold">#' + (idx + 1) + ' • ' + ch.category + '</span>' +
+              '<span class="text-xs">' + '🔥'.repeat(ch.intensity) + '</span>' +
+            '</div>' +
+            '<h3 class="font-serif-luxury text-lg font-semibold text-[#f3cf8a] leading-snug">' + ch.title + '</h3>' +
+            '<p class="text-xs text-[#fdf2f4]/80 leading-relaxed">' + ch.desc + '</p>';
+          grid.appendChild(card);
+        });
+        showModal('gallery-modal');
+      }
+
+      /* KEMENANGAN & KELOPAK MAWAR */
+      function showWinModal(winner) {
+        [523.25, 659.25, 783.99, 987.77, 1046.5].forEach(function (n, idx) {
+          playChime(n, 0.8, 0.08, idx * 0.14, 'sine');
+        });
+        getEl('win-icon').textContent = winner.icon;
+        getEl('win-text').textContent = winner.name + ' mencapai kotak 100 lebih dulu!';
+        showModal('win-modal');
+        addLog('🏆 ' + winner.name + ' memenangkan Ular Tangga Asmara!');
+        startPetals();
+      }
+
+      function startPetals() {
+        var canvas = getEl('petal-canvas');
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        var items = [];
+        for (var i = 0; i < 42; i++) {
+          items.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 14 + 14,
+            vy: Math.random() * 1.8 + 1.1,
+            vx: (Math.random() - 0.5) * 1.2,
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 2.5,
+            symbol: Math.random() < 0.55 ? '🌹' : (Math.random() < 0.5 ? '💛' : '✨')
+          });
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          items.forEach(function (p) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.font = p.size + 'px serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(p.symbol, 0, 0);
+            ctx.restore();
+
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(p.y * 0.015) * 0.6;
+            p.rot += p.vRot;
+            if (p.y > canvas.height + 24) {
+              p.y = -24;
+              p.x = Math.random() * canvas.width;
+            }
+          });
+          petalFrameId = requestAnimationFrame(animate);
+        }
+        animate();
+      }
+
+      function stopPetals() {
+        if (petalFrameId) {
+          cancelAnimationFrame(petalFrameId);
+          petalFrameId = null;
+        }
+        var canvas = getEl('petal-canvas');
+        if (canvas && canvas.getContext) {
+          canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      /* INISIALISASI DOM */
+      document.addEventListener('DOMContentLoaded', function () {
+        renderBoard();
+        renderIconSelectors();
+        renderTokens();
+        updateUI();
+        setDiceFace(1);
+
+        getEl('btn-start-game').addEventListener('click', startGame);
+        getEl('btn-roll').addEventListener('click', handleRoll);
+        getEl('dice-box').addEventListener('click', handleRoll);
+        getEl('btn-gallery').addEventListener('click', openGalleryModal);
+        getEl('btn-close-gallery').addEventListener('click', function () { hideModal('gallery-modal'); });
+        getEl('btn-sound').addEventListener('click', toggleSound);
+        getEl('btn-restart').addEventListener('click', openSetupModal);
+        getEl('btn-timer-toggle').addEventListener('click', toggleChallengeTimer);
+        getEl('btn-timer-reset').addEventListener('click', resetChallengeTimer);
+        getEl('btn-ch-complete').addEventListener('click', function () { resolveChallenge(true); });
+        getEl('btn-ch-skip').addEventListener('click', function () { resolveChallenge(false); });
+        getEl('btn-play-again').addEventListener('click', function () {
+          stopPetals();
+          startGame();
+        });
+        getEl('btn-win-setup').addEventListener('click', openSetupModal);
+
+        window.addEventListener('resize', function () {
+          var canvas = getEl('petal-canvas');
+          if (canvas) {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

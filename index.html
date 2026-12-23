@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ular Tangga Asmara — Khusus Pasangan (21+)</title>
+  <!-- Google Fonts: Serif klasik elegan & Sans-serif bersih -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --velvet-dark: #1a0b12;
+      --velvet-mid: #2a101d;
+      --velvet-light: #3c1628;
+      --rose-gold: #d4a373;
+      --gold: #f4c95d;
+      --crimson: #9e2a47;
+      --crimson-bright: #c93b5e;
+      --cream: #fdf2f4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #381326 0%, #1a0b12 55%, #11060b 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Tekstur Cahaya Velvet Halus */
+    .velvet-card {
+      background: linear-gradient(145deg, rgba(48, 18, 33, 0.92), rgba(26, 11, 18, 0.96));
+      border: 1px solid rgba(212, 163, 115, 0.35);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(244, 201, 93, 0.18);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-luxury {
+      background: linear-gradient(135deg, #d4a373 0%, #f4c95d 50%, #c8915a 100%);
+      color: #240c16;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(244, 201, 93, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-luxury:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(244, 201, 93, 0.42);
+      filter: brightness(1.06);
+    }
+    .btn-luxury:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-luxury:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, #9e2a47 0%, #7a1d35 100%);
+      color: #fdf2f4;
+      border: 1px solid rgba(212, 163, 115, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-crimson:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #b83254 0%, #8e233e 100%);
+    }
+
+    /* Papan Permainan 10x10 */
+    .board-frame {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      aspect-ratio: 1 / 1;
+      border-radius: 1.5rem;
+      padding: 8px;
+      background: linear-gradient(135deg, #f4c95d, #9e2a47, #d4a373, #5a162a);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(158, 42, 71, 0.3);
+      margin: 0 auto;
+    }
+
+    .board-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.1rem;
+      overflow: hidden;
+      background-color: #1f0d16;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cell {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 3px 4px;
+      font-size: clamp(0.55rem, 1.5vw, 0.8rem);
+      font-weight: 600;
+      color: rgba(253, 242, 244, 0.65);
+      border: 1px solid rgba(212, 163, 115, 0.14);
+      user-select: none;
+    }
+
+    .cell-even {
+      background: rgba(45, 16, 30, 0.92);
+    }
+
+    .cell-odd {
+      background: rgba(65, 22, 41, 0.92);
+    }
+
+    .cell-start {
+      background: linear-gradient(135deg, #4b1d31, #2b0f1c) !important;
+      border-color: rgba(212, 163, 115, 0.45);
+    }
+
+    .cell-finish {
+      background: linear-gradient(135deg, #d4a373 0%, #f4c95d 60%, #b8804a 100%) !important;
+      color: #260b16 !important;
+      font-weight: 800;
+    }
+
+    /* Kotak Tantangan Berdenyut Halus */
+    .cell-challenge {
+      background: linear-gradient(135deg, rgba(158, 42, 71, 0.65), rgba(89, 20, 40, 0.85)) !important;
+      box-shadow: inset 0 0 12px rgba(244, 201, 93, 0.2);
+      border-color: rgba(244, 201, 93, 0.38);
+    }
+
+    .challenge-pulse {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.85rem, 2.3vw, 1.45rem);
+      animation: soft-pulse 2.1s ease-in-out infinite;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+      padding-top: 6px;
+    }
+
+    @keyframes soft-pulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.88; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    /* SVG Overlay Ular/Pita & Tangga */
+    #board-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Layer Pion */
+    #tokens-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .player-token {
+      position: absolute;
+      width: 9%;
+      height: 9%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1rem, 3.1vw, 1.9rem);
+      transform: translate(-50%, -50%);
+      transition: left 0.24s ease-out, top 0.24s ease-out;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+      border: 2.5px solid #f4c95d;
+      background: radial-gradient(circle at 30% 30%, #4a192f, #1d0a13);
+      will-change: left, top, transform;
+    }
+
+    .player-token.active-glow {
+      z-index: 15;
+      animation: golden-aura 1.6s ease-in-out infinite;
+    }
+
+    .player-token.hopping {
+      animation: token-hop 0.24s ease-in-out;
+    }
+
+    .player-token.sliding {
+      transition: left 0.72s cubic-bezier(0.34, 1.2, 0.64, 1), top 0.72s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+
+    @keyframes token-hop {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -95%) scale(1.22); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes golden-aura {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 201, 93, 0.7), 0 6px 14px rgba(0, 0, 0, 0.65); }
+      50% { box-shadow: 0 0 0 9px rgba(244, 201, 93, 0), 0 6px 14px rgba(0, 0, 0, 0.65); }
+    }
+
+    /* Dadu Interaktif Elegan */
+    .dice-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 1.25rem;
+      background: linear-gradient(145deg, #3c1628, #1a0b12);
+      border: 2px solid rgba(244, 201, 93, 0.75);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 13px;
+      gap: 4px;
+      align-items: center;
+      justify-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dice-wrap:hover:not(.disabled) {
+      transform: scale(1.06);
+      box-shadow: 0 12px 28px rgba(244, 201, 93, 0.25);
+    }
+    .dice-wrap.disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .dice-pip {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff3c4, #f4c95d, #c8915a);
+      box-shadow: 0 0 8px rgba(244, 201, 93, 0.6);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.1s ease, transform 0.1s ease;
+    }
+    .dice-pip.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .dice-rolling {
+      animation: dice-spin 0.16s infinite alternate ease-in-out;
+    }
+
+    @keyframes dice-spin {
+      0% { transform: rotate(-16deg) scale(1.08); }
+      100% { transform: rotate(16deg) scale(1.12); }
+    }
+
+    /* Animasi Modal */
+    .modal-pop {
+      animation: modal-fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modal-fade-in {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Scrollbar halus */
+    .luxury-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .luxury-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .luxury-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 163, 115, 0.4);
+      border-radius: 999px;
+    }
+
+    /* Canvas Hujan Kelopak Mawar & Hati Emas */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Pilihan Ikon Pion */
+    .icon-option {
+      border: 1.5px solid rgba(212, 163, 115, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.15s ease;
+    }
+    .icon-option.selected {
+      border-color: #f4c95d;
+      background: rgba(244, 201, 93, 0.18);
+      transform: scale(1.08);
+      box-shadow: 0 0 12px rgba(244, 201, 93, 0.3);
+    }
+
+    /* Bingkai & Efek Shimmer Ilustrasi SVG Artistik */
+    .illustration-frame {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at 50% 42%, rgba(158, 42, 71, 0.42) 0%, rgba(26, 11, 18, 0.96) 72%);
+      border: 1px solid rgba(244, 201, 93, 0.45);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.6), 0 10px 28px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: art-fade-in 0.55s ease-out both;
+    }
+    @media (min-width: 640px) {
+      .illustration-frame {
+        height: 250px;
+      }
+    }
+    .illustration-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(244, 201, 93, 0.16) 50%, transparent 75%);
+      transform: translateX(-100%);
+      animation: art-shimmer 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .illustration-frame svg {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 1;
+    }
+    .gallery-art-box {
+      width: 100%;
+      height: 155px;
+      border-radius: 1rem;
+      background: radial-gradient(circle at 50% 42%, rgba(158, 42, 71, 0.36) 0%, rgba(20, 8, 14, 0.96) 75%);
+      border: 1px solid rgba(212, 163, 115, 0.3);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-art-box svg {
+      width: 100%;
+      height: 100%;
+    }
+    @keyframes art-fade-in {
+      0% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes art-shimmer {
+      0% { transform: translateX(-110%); }
+      55%, 100% { transform: translateX(110%); }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-5">
+
+  <!-- Canvas Efek Kemenangan -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="w-full max-w-6xl flex items-center justify-between mb-4 px-1">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl velvet-card border border-[#f4c95d]/50">
+        🌹
+      </div>
+      <div>
+        <h1 class="font-serif-luxury text-xl sm:text-3xl font-semibold tracking-wide text-[#f4c95d] leading-tight">
+          Ular Tangga <span class="italic text-[#fdf2f4]">Asmara</span>
+        </h1>
+        <p class="text-[11px] sm:text-xs text-[#d4a373] tracking-widest uppercase">
+          Edisi Romantis • Khusus Pasangan 21+
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="btn-gallery" onclick="openGalleryModal()" class="velvet-card px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#f4c95d] flex items-center gap-1.5 hover:border-[#f4c95d]/70 transition">
+        <span>🖼️</span>
+        <span class="hidden sm:inline">Galeri</span>
+      </button>
+      <button id="btn-sound" onclick="toggleSound()" class="velvet-card px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#fdf2f4] flex items-center gap-1.5 hover:border-[#f4c95d]/70 transition">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Suara Hidup</span>
+      </button>
+      <button id="btn-setup" onclick="openSetupModal()" class="hidden velvet-card px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#f4c95d] hover:border-[#f4c95d]/70 transition">
+        ⚙️ Pengaturan
+      </button>
+    </div>
+  </header>
+
+  <!-- Area Utama Permainan -->
+  <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- Papan Permainan -->
+    <section class="lg:col-span-7 xl:col-span-8 flex flex-col items-center w-full">
+      <div class="board-frame">
+        <div class="board-inner">
+          <div class="board-grid" id="board-grid"></div>
+          <svg id="board-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+          <div id="tokens-layer"></div>
+        </div>
+      </div>
+
+      <!-- Legenda Singkat -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-3 px-4 py-2 rounded-full velvet-card text-xs text-[#fdf2f4]/85">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-1 rounded-full bg-[#f4c95d] inline-block"></span> Tangga (Naik)</span>
+        <span class="text-[#d4a373]/40">•</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-1 rounded-full bg-[#c93b5e] inline-block"></span> Pita Romantis (Turun)</span>
+        <span class="text-[#d4a373]/40">•</span>
+        <span class="flex items-center gap-1">🔥 💋 ✨ Tantangan Asmara</span>
+      </div>
+    </section>
+
+    <!-- Panel Kontrol Kanan -->
+    <aside class="lg:col-span-5 xl:col-span-4 w-full flex flex-col gap-4">
+
+      <!-- Status Giliran -->
+      <div class="velvet-card rounded-3xl p-4 text-center">
+        <div class="text-[11px] uppercase tracking-[0.2em] text-[#d4a373] font-semibold mb-1">Suasana Malam Ini</div>
+        <div id="status-message" class="font-serif-luxury text-lg sm:text-xl text-[#fdf2f4] min-h-[2.2rem] flex items-center justify-center">
+          Selamat datang di Ular Tangga Asmara ✨
+        </div>
+      </div>
+
+      <!-- Dadu & Aksi Lempar -->
+      <div class="velvet-card rounded-3xl p-5 flex flex-col items-center gap-4">
+        <div class="flex items-center justify-center gap-5 w-full">
+          <div id="dice-box" class="dice-wrap" onclick="handleRoll()" title="Klik untuk melempar dadu">
+            <div class="dice-pip" id="pip-0"></div>
+            <div class="dice-pip" id="pip-1"></div>
+            <div class="dice-pip" id="pip-2"></div>
+            <div class="dice-pip" id="pip-3"></div>
+            <div class="dice-pip" id="pip-4"></div>
+            <div class="dice-pip" id="pip-5"></div>
+            <div class="dice-pip" id="pip-6"></div>
+            <div class="dice-pip" id="pip-7"></div>
+            <div class="dice-pip" id="pip-8"></div>
+          </div>
+
+          <div class="flex flex-col items-start min-w-0">
+            <span class="text-[11px] uppercase tracking-widest text-[#d4a373]">Giliran</span>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="turn-icon" class="text-3xl">👑</span>
+              <span id="turn-name" class="font-serif-luxury text-2xl font-semibold text-[#f4c95d] truncate">Suami</span>
+            </div>
+            <span id="turn-pos" class="mt-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#9e2a47]/50 border border-[#d4a373]/30 text-[#fdf2f4]">
+              Kotak 1
+            </span>
+          </div>
+        </div>
+
+        <button id="btn-roll" onclick="handleRoll()" class="btn-luxury w-full py-3.5 rounded-2xl text-lg tracking-wide flex items-center justify-center gap-2">
+          <span>🎲</span> <span>Lempar Dadu</span>
+        </button>
+      </div>
+
+      <!-- Posisi Pasangan -->
+      <div class="velvet-card rounded-3xl p-4">
+        <h2 class="text-xs uppercase tracking-[0.2em] text-[#d4a373] font-semibold mb-3">Progres Pasangan</h2>
+        <div id="players-status" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Catatan Perjalanan -->
+      <div class="velvet-card rounded-3xl p-4 hidden sm:block">
+        <h2 class="text-xs uppercase tracking-[0.2em] text-[#d4a373] font-semibold mb-2">Catatan Asmara</h2>
+        <ul id="game-log" class="luxury-scroll text-xs space-y-1.5 max-h-28 overflow-y-auto pr-1 text-[#fdf2f4]/75">
+          <li>Atur nama pasangan & mulai malam romantis Anda.</li>
+        </ul>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: LAYAR PEMBUKA / SETUP (21+)
+       ========================================================= -->
+  <div id="setup-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0d0408]/85 backdrop-blur-md">
+    <div class="velvet-card modal-pop rounded-[2rem] max-w-md w-full p-6 sm:p-8 text-center max-h-[94vh] overflow-y-auto luxury-scroll">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9e2a47]/50 border border-[#d4a373]/40 text-[11px] uppercase tracking-widest text-[#f4c95d] font-semibold mb-3">
+        🔒 Khusus Pasangan Suami Istri (21+)
+      </div>
+      <h2 class="font-serif-luxury text-3xl sm:text-4xl font-semibold text-[#f4c95d] mb-1">
+        Ular Tangga <span class="italic text-[#fdf2f4]">Asmara</span>
+      </h2>
+      <p class="text-xs sm:text-sm text-[#d4a373] mb-6 leading-relaxed">
+        Permainan romantis nan elegan untuk mempererat kehangatan, komunikasi, dan keintiman berdua.
+      </p>
+
+      <!-- Input Suami -->
+      <div class="text-left mb-4 p-3.5 rounded-2xl bg-black/25 border border-[#d4a373]/25">
+        <label class="block text-[11px] uppercase tracking-widest text-[#d4a373] font-semibold mb-1.5">Nama Suami</label>
+        <input id="input-p1" type="text" value="Suami" maxlength="16"
+               class="w-full px-3.5 py-2.5 rounded-xl bg-[#1a0b12] border border-[#d4a373]/40 text-[#fdf2f4] font-semibold outline-none focus:border-[#f4c95d] transition mb-2.5"
+               placeholder="Masukkan nama Suami..." />
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] text-[#fdf2f4]/60">Pilih Pion:</span>
+          <div class="flex gap-2" id="icons-p1"></div>
+        </div>
+      </div>
+
+      <!-- Input Istri -->
+      <div class="text-left mb-6 p-3.5 rounded-2xl bg-black/25 border border-[#d4a373]/25">
+        <label class="block text-[11px] uppercase tracking-widest text-[#d4a373] font-semibold mb-1.5">Nama Istri</label>
+        <input id="input-p2" type="text" value="Istri" maxlength="16"
+               class="w-full px-3.5 py-2.5 rounded-xl bg-[#1a0b12] border border-[#d4a373]/40 text-[#fdf2f4] font-semibold outline-none focus:border-[#f4c95d] transition mb-2.5"
+               placeholder="Masukkan nama Istri..." />
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] text-[#fdf2f4]/60">Pilih Pion:</span>
+          <div class="flex gap-2" id="icons-p2"></div>
+        </div>
+      </div>
+
+      <button onclick="startGame()" class="btn-luxury w-full py-3.5 rounded-2xl text-lg tracking-wide">
+        Mulai Permainan 🌹
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: KARTU TANTANGAN POSISI KAMA SUTRA
+       ========================================================= -->
+  <div id="challenge-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0d0408]/85 backdrop-blur-md">
+    <div class="velvet-card modal-pop rounded-[2rem] max-w-md w-full p-6 sm:p-7 text-center max-h-[94vh] overflow-y-auto luxury-scroll border border-[#f4c95d]/55">
+      <div class="flex items-center justify-between mb-3">
+        <span id="ch-category" class="text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-[#9e2a47]/55 border border-[#d4a373]/35 text-[#f4c95d] font-semibold">
+          Posisi Kama Sutra
+        </span>
+        <span id="ch-intensity" class="text-sm font-semibold text-[#f4c95d]" title="Level Intensitas">
+          🔥🔥
+        </span>
+      </div>
+
+      <!-- Ikon Simbolik Elegan -->
+      <div class="w-20 h-20 mx-auto my-2 rounded-full bg-gradient-to-br from-[#9e2a47]/50 to-[#1a0b12] border border-[#f4c95d]/50 flex items-center justify-center text-4xl shadow-lg">
+      <!-- Ikon Simbolik Elegan -> Ilustrasi SVG Fine-Art Unik -->
+      <div id="ch-illustration" class="illustration-frame my-3"></div>
+
+      <div id="ch-player-label" class="text-xs text-[#d4a373] font-medium mt-2">Giliran Suami</div>
+      <h3 id="ch-title" class="font-serif-luxury text-2xl sm:text-3xl font-semibold text-[#f4c95d] leading-snug mt-0.5 mb-2">
+        The Lotus (Teratai)
+      </h3>
+
+      <p id="ch-desc" class="text-sm text-[#fdf2f4]/90 leading-relaxed mb-3">
+        Duduk berhadapan dengan saling memeluk erat.
+      </p>
+
+      <!-- Tips Romantis & Kenyamanan -->
+      <div class="text-left p-3 rounded-2xl bg-black/30 border border-[#d4a373]/25 mb-4">
+        <div class="text-[10px] uppercase tracking-widest text-[#f4c95d] font-semibold mb-1">💡 Tips Kenyamanan & Romantis</div>
+        <p id="ch-tips" class="text-xs text-[#fdf2f4]/80 leading-relaxed"></p>
+      </div>
+
+      <!-- Timer Hitung Mundur Opsional -->
+      <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#9e2a47]/25 border border-[#d4a373]/25 mb-5">
+        <div class="text-left">
+          <div class="text-[10px] uppercase tracking-widest text-[#d4a373]">Timer Opsional</div>
+          <div id="ch-timer-display" class="font-serif-luxury text-2xl font-semibold text-[#f4c95d] tracking-wider">02:00</div>
+        </div>
+        <div class="flex gap-1.5">
+          <button id="btn-timer-toggle" onclick="toggleChallengeTimer()" class="px-3.5 py-2 rounded-xl bg-[#f4c95d]/20 hover:bg-[#f4c95d]/30 border border-[#f4c95d]/45 text-[#f4c95d] text-xs font-bold transition">
+            ▶ Mulai
+          </button>
+          <button onclick="resetChallengeTimer()" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[#fdf2f4]/80 text-xs font-semibold transition" title="Reset Timer">
+            ↺
+          </button>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-ch-complete" onclick="resolveChallenge(true)" class="btn-luxury w-full py-3.5 rounded-2xl text-base tracking-wide">
+          Selesai Tantangan (+Bonus 1 Langkah) ✨
+        </button>
+        <button id="btn-ch-skip" onclick="resolveChallenge(false)" class="btn-crimson w-full py-2.5 rounded-2xl text-sm font-semibold">
+          Lewati (Mundur 2 Langkah)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: LAYAR KEMENANGAN
+       ========================================================= -->
+  <div id="win-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0d0408]/85 backdrop-blur-md">
+    <div class="velvet-card modal-pop rounded-[2rem] max-w-md w-full p-7 text-center border border-[#f4c95d]/65">
+      <div class="text-5xl mb-2">👑🌹✨</div>
+      <div id="win-icon" class="text-6xl my-2">👑</div>
+      <h2 class="font-serif-luxury text-3xl font-semibold text-[#f4c95d] mb-1">Selamat!</h2>
+      <p id="win-text" class="text-base font-semibold text-[#fdf2f4] mb-4">
+        Suami mencapai kotak 100 lebih dulu!
+      </p>
+
+      <!-- Hadiah Pemenang -->
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-[#9e2a47]/45 to-black/35 border border-[#f4c95d]/40 mb-6 text-left">
+        <div class="text-[11px] uppercase tracking-widest text-[#f4c95d] font-semibold mb-1.5 text-center">🎁 Hadiah Pemenang</div>
+        <p class="text-xs sm:text-sm text-[#fdf2f4]/90 leading-relaxed text-center">
+          Pemenang berhak memilih <strong>1 posisi Kama Sutra favorit</strong> dari daftar malam ini atau meminta <strong>1 permintaan romantis spesial</strong> yang wajib dipenuhi dengan penuh cinta.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button onclick="restartSamePlayers()" class="btn-luxury w-full py-3.5 rounded-2xl text-lg">
+          Main Lagi 🌹
+        </button>
+        <button onclick="openSetupModal()" class="btn-crimson w-full py-2.5 rounded-2xl text-sm font-semibold">
+          Ubah Nama / Pion
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: GALERI KARTU TANTANGAN (SEMUA 20 ILUSTRASI)
+       ========================================================= -->
+  <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-[#0d0408]/88 backdrop-blur-md">
+    <div class="velvet-card modal-pop rounded-[2rem] max-w-5xl w-full p-5 sm:p-7 max-h-[92vh] flex flex-col border border-[#f4c95d]/55">
+      <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#d4a373]/25">
+        <div>
+          <h2 class="font-serif-luxury text-2xl sm:text-3xl font-semibold text-[#f4c95d]">Galeri Kartu Asmara</h2>
+          <p class="text-xs text-[#d4a373]">Koleksi 20 ilustrasi fine-art posisi Kama Sutra & tantangan romantis</p>
+        </div>
+        <button onclick="closeGalleryModal()" class="w-10 h-10 rounded-full velvet-card text-[#f4c95d] font-bold hover:border-[#f4c95d] transition flex items-center justify-center shrink-0">
+          ✕
+        </button>
+      </div>
+      <div id="gallery-grid" class="luxury-scroll overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. KONFIGURASI PAPAN, TANGGA, PITA & 20 TANTANGAN ASMARA
+       ========================================================= */
+    const BOARD_SIZE = 100;
+
+    // Tangga Emas (Naik)
+    const LADDERS = {
+      4: 24,
+      14: 36,
+      28: 51,
+      41: 62,
+      53: 75,
+      68: 89
+    };
+
+    // Pita Romantis / Ular Burgundy (Turun)
+    const SNAKES = {
+      26: 7,
+      39: 17,
+      48: 29,
+      65: 44,
+      78: 56,
+      96: 72
+    };
+
+    // 19 Kotak Tantangan tersebar merata dari awal sampai mendekati kotak 100
+    // (Tidak bertumpuk dengan pangkal tangga, kepala ular, kotak 1, atau 100)
+    const CHALLENGE_CELLS = [
+      { cell: 6, icon: '💋' },
+      { cell: 11, icon: '✨' },
+      { cell: 18, icon: '🔥' },
+      { cell: 22, icon: '💋' },
+      { cell: 31, icon: '🔥' },
+      { cell: 34, icon: '✨' },
+      { cell: 43, icon: '🔥' },
+      { cell: 46, icon: '💋' },
+      { cell: 50, icon: '🔥' },
+      { cell: 55, icon: '✨' },
+      { cell: 59, icon: '🔥' },
+      { cell: 63, icon: '💋' },
+      { cell: 70, icon: '🔥' },
+      { cell: 74, icon: '✨' },
+      { cell: 81, icon: '🔥' },
+      { cell: 85, icon: '💋' },
+      { cell: 88, icon: '🔥' },
+      { cell: 92, icon: '✨' },
+      { cell: 98, icon: '🔥' }
+    ];
+
+    const CHALLENGE_MAP = {};
+    CHALLENGE_CELLS.forEach(item => { CHALLENGE_MAP[item.cell] = item.icon; });
+
+    // 20 Variasi Posisi Kama Sutra & Tantangan Romantis (Tasteful & Elegan)
+    const ASMARA_CHALLENGES = [
+      {
+        id: 'lotus',
+        title: 'The Lotus (Teratai)',
+        category: 'Posisi Kama Sutra',
+        intensity: 2,
+        icon: '🪷',
+        duration: 120,
+        desc: 'Duduk berhadapan dengan saling memeluk erat dan menyatukan kehangatan tubuh serta napas.',
+        tips: 'Pertahankan kontak mata lembut dan nikmati gerakan perlahan yang selaras.'
+      },
+      {
+        id: 'spooning',
+        title: 'The Spooning (Sendok)',
+        category: 'Posisi Kama Sutra',
+        intensity: 1,
+        icon: '🌙',
+        duration: 120,
+        desc: 'Berbaring menyamping dalam pelukan hangat dari belakang yang nyaman dan penuh rasa aman.',
+        tips: 'Sangat cocok untuk suasana santai; gunakan bisikan lembut di dekat telinga.'
+      },
+      {
+        id: 'missionary',
+        title: 'The Missionary Classic (Tatap Mata)',
+        category: 'Posisi Kama Sutra',
+        intensity: 2,
+        icon: '💞',
+        duration: 120,
+        desc: 'Posisi klasik paling intim dengan kontak mata mendalam dan pelukan erat sepanjang waktu.',
+        tips: 'Selipkan bantal kecil di bawah pinggul untuk kenyamanan ekstra dan ritme lembut.'
+      },
+      {
+        id: 'cowgirl',
+        title: 'The Cowgirl / Goddess (Dewi)',
+        category: 'Posisi Kama Sutra',
+        intensity: 3,
+        icon: '👑',
+        duration: 120,
+        desc: 'Pasangan berada di atas dengan kendali penuh atas ritme, sudut, dan kehangatan.',
+        tips: 'Sandarkan tangan di bahu pasangan agar seimbang dan tetap saling menatap.'
+      },
+      {
+        id: 'reverse_cowgirl',
+        title: 'The Reverse Cowgirl (Membelakangi)',
+        category: 'Posisi Kama Sutra',
+        intensity: 3,
+        icon: '✨',
+        duration: 120,
+        desc: 'Variasi posisi di atas dengan membelakangi untuk menghadirkan sudut dan sensasi baru.',
+        tips: 'Jaga komunikasi dan bergeraklah perlahan agar tetap nyaman bagi keduanya.'
+      },
+      {
+        id: 'butterfly',
+        title: 'The Butterfly (Kupu-kupu)',
+        category: 'Posisi Kama Sutra',
+        intensity: 3,
+        icon: '🦋',
+        duration: 120,
+        desc: 'Berada di tepi ranjang dengan posisi tinggi sejajar yang memudahkan saling menatap dan memeluk.',
+        tips: 'Pastikan tinggi tepi ranjang nyaman dan tumpuan punggung terasa santai.'
+      },
+      {
+        id: 'bridge',
+        title: 'The Bridge (Jembatan)',
+        category: 'Posisi Kama Sutra',
+        intensity: 3,
+        icon: '🌉',
+        duration: 90,
+        desc: 'Punggung melengkung lembut dengan saling menahan dan menyeimbangkan tubuh secara romantis.',
+        tips: 'Lakukan hanya sebatas kelenturan tubuh; utamakan kenyamanan dan senyuman.'
+      },
+      {
+        id: 'chair',
+        title: 'The Chair (Kursi Asmara)',
+        category: 'Posisi Kama Sutra',
+        intensity: 2,
+        icon: '🪑',
+        duration: 120,
+        desc: 'Duduk nyaman di kursi kokoh sambil saling mendekap erat tanpa jarak.',
+        tips: 'Pilih kursi tanpa sandaran tangan agar lebih leluasa saling memeluk.'
+      },
+      {
+        id: 'flatiron',
+        title: 'The Flatiron (Datar)',
+        category: 'Posisi Kama Sutra',
+        intensity: 2,
+        icon: '🛏️',
+        duration: 120,
+        desc: 'Tengkurap rileks dengan bantal penyangga lembut di bawah pinggul untuk keintiman yang tenang.',
+        tips: 'Nikmati kehangatan sentuhan telapak tangan di sepanjang punggung dan bahu.'
+      },
+      {
+        id: 'scissor',
+        title: 'The Scissor / X (Silang)',
+        category: 'Posisi Kama Sutra',
+        intensity: 2,
+        icon: '💫',
+        duration: 120,
+        desc: 'Berbaring santai dengan kaki saling menyilang lembut di atas ranjang sambil saling memandang.',
+        tips: 'Gerakan perlahan dan sentuhan jari lembut akan membuat suasana makin syahdu.'
+      },
+      {
+        id: 'standing',
+        title: 'The Standing Embrace (Pelukan Berdiri)',
+        category: 'Posisi Kama Sutra',
+        intensity: 3,
+        icon: '🌹',
+        duration: 90,
+        desc: 'Bersandar lembut di dinding dengan pelukan erat dan ciuman hangat yang penuh gairah.',
+        tips: 'Pastikan pijakan kaki kokoh dan tidak licin demi kenyamanan bersama.'
+      },
+      {
+        id: 'lazy_dog',
+        title: 'The Lazy Dog (Santai)',
+        category: 'Posisi Kama Sutra',
+        intensity: 2,
+        icon: '🛋️',
+        duration: 120,
+        desc: 'Posisi santai dari belakang dengan bantuan bantal empuk di bawah pinggul agar tubuh rileks.',
+        tips: 'Gunakan tumpukan bantal sesuai tinggi yang paling nyaman untuk berdua.'
+      },
+      {
+        id: 'side_by_side',
+        title: 'The Side-by-Side (Berdampingan)',
+        category: 'Posisi Kama Sutra',
+        intensity: 1,
+        icon: '🤍',
+        duration: 120,
+        desc: 'Berbaring santai berhadap-hadapan dengan tangan bebas saling membelai pipi dan rambut.',
+        tips: 'Sangat cocok untuk memperpanjang momen romantis dan bercerita lembut.'
+      },
+      {
+        id: 'cradle',
+        title: 'The Cradle (Buaian)',
+        category: 'Posisi Kama Sutra',
+        intensity: 2,
+        icon: '🌺',
+        duration: 120,
+        desc: 'Duduk bersandar santai sambil mendekap erat pasangan seperti buaian yang hangat.',
+        tips: 'Gunakan sandaran kepala atau bantal tebal di belakang punggung agar makin nyaman.'
+      },
+      {
+        id: 'waterfall',
+        title: 'The Waterfall (Air Terjun)',
+        category: 'Posisi Kama Sutra',
+        intensity: 3,
+        icon: '🌊',
+        duration: 90,
+        desc: 'Posisi santai yang mengalir lembut penuh gairah dan saling memanjakan.',
+        tips: 'Atur napas perlahan dan fokus pada kehangatan sentuhan serta irama bersama.'
+      },
+      {
+        id: 'arch',
+        title: 'The Arch (Lengkungan)',
+        category: 'Posisi Kama Sutra',
+        intensity: 3,
+        icon: '🌙',
+        duration: 90,
+        desc: 'Fleksibel dan intim dengan lengkungan tubuh lembut yang saling mengikuti.',
+        tips: 'Letakkan bantal lembut di punggung bawah untuk menopang lengkungan dengan nyaman.'
+      },
+      {
+        id: 'pretzel',
+        title: 'The Pretzel (Pelukan Erat)',
+        category: 'Posisi Kama Sutra',
+        intensity: 2,
+        icon: '🥨',
+        duration: 120,
+        desc: 'Posisi menyamping dengan kaki saling mengunci erat sehingga kedua wajah tetap berdekatan.',
+        tips: 'Pertahankan dekapan dan ciuman lembut agar suasana terasa sangat intim.'
+      },
+      {
+        id: 'magic_mountain',
+        title: 'The Magic Mountain (Gunung Ajaib)',
+        category: 'Posisi Kama Sutra',
+        intensity: 2,
+        icon: '⛰️',
+        duration: 120,
+        desc: 'Bertumpu pada susunan bantal empuk di atas ranjang untuk menciptakan sudut yang sangat intim.',
+        tips: 'Atur ketinggian bantal bersama sampai menemukan sudut yang paling pas.'
+      },
+      {
+        id: 'massage',
+        title: 'Pijat Bahu & Leher Lembut',
+        category: 'Tantangan Pemanasan',
+        intensity: 1,
+        icon: '💆',
+        duration: 120,
+        desc: 'Berikan pijatan lembut di bahu, tengkuk, dan leher pasangan selama 2 menit untuk mencairkan suasana.',
+        tips: 'Gunakan sentuhan perlahan dan fokus pada titik yang terasa tegang.'
+      },
+      {
+        id: 'whisper',
+        title: 'Bisikan Tiga Alasan Cinta',
+        category: 'Tantangan Romantis',
+        intensity: 1,
+        icon: '💌',
+        duration: 60,
+        desc: 'Bisikkan tepat di telinga pasangan 3 hal yang paling membuatmu jatuh cinta kepadanya malam ini.',
+        tips: 'Tatap matanya sesudahnya dan akhiri dengan satu ciuman lembut di kening atau pipi.'
+      }
+    ];
+
+    /* =========================================================
+       GENERATOR 20 ILUSTRASI SVG FINE-ART UNIK (CONTINUOUS LINE-ART)
+       ========================================================= */
+    function getChallengeIllustrationSVG(id) {
+      const arts = {
+        lotus: `
+          <path d="M160 156 C125 140 112 108 135 86 C148 98 156 122 160 156 Z M160 156 C195 140 208 108 185 86 C172 98 164 122 160 156 Z" />
+          <path d="M160 158 C108 152 88 124 102 100 C122 108 144 128 160 158 Z M160 158 C212 152 232 124 218 100 C198 108 176 128 160 158 Z" opacity="0.65"/>
+          <circle cx="144" cy="64" r="13"/>
+          <circle cx="176" cy="64" r="13"/>
+          <path d="M138 78 C126 98 130 124 160 132 C190 124 194 98 182 78" />
+          <path d="M142 96 C152 110 168 110 178 96" stroke="#f4c95d"/>
+        `,
+        spooning: `
+          <path d="M58 142 Q160 156 262 142" opacity="0.45"/>
+          <circle cx="96" cy="96" r="14"/>
+          <circle cx="122" cy="100" r="12"/>
+          <path d="M90 110 C120 82 178 88 228 120 C240 128 248 134 252 140" />
+          <path d="M118 114 C146 98 192 106 232 132" stroke="#f4c95d"/>
+          <path d="M128 118 C150 130 176 132 198 122" />
+          <path d="M222 50 A16 16 0 1 0 242 70 A12 12 0 1 1 222 50 Z" stroke="#f4c95d" stroke-width="1.6"/>
+        `,
+        missionary: `
+          <path d="M48 146 L272 146" opacity="0.4"/>
+          <circle cx="118" cy="118" r="12"/>
+          <path d="M108 132 C142 136 188 138 240 130" />
+          <circle cx="126" cy="78" r="13"/>
+          <path d="M114 92 C122 108 148 112 190 112 C214 112 232 120 246 136" stroke="#f4c95d"/>
+          <path d="M138 94 C150 108 164 112 176 106" />
+          <path d="M160 44 C156 36 144 38 146 48 C148 56 160 63 160 63 C160 63 172 56 174 48 C176 38 164 36 160 44 Z" stroke="#f4c95d" stroke-width="1.6"/>
+        `,
+        cowgirl: `
+          <path d="M48 148 L272 148" opacity="0.4"/>
+          <circle cx="102" cy="126" r="12"/>
+          <path d="M114 134 C152 138 206 138 250 136" />
+          <circle cx="164" cy="56" r="13"/>
+          <path d="M164 69 C152 88 146 112 152 132" stroke="#f4c95d"/>
+          <path d="M164 69 C178 88 186 112 180 132" stroke="#f4c95d"/>
+          <path d="M150 86 L124 126" />
+          <path d="M144 40 L152 28 L164 38 L176 28 L184 40" stroke="#f4c95d" stroke-width="1.8"/>
+        `,
+        reverse_cowgirl: `
+          <path d="M48 148 L272 148" opacity="0.4"/>
+          <circle cx="222" cy="126" r="12"/>
+          <path d="M68 136 C114 138 168 138 210 134" />
+          <circle cx="156" cy="56" r="13"/>
+          <path d="M156 69 C168 88 172 112 164 132" stroke="#f4c95d"/>
+          <path d="M156 69 C140 90 134 114 146 132" stroke="#f4c95d"/>
+          <path d="M156 30 L158 38 L166 40 L158 42 L156 50 L154 42 L146 40 L154 38 Z" stroke="#f4c95d" stroke-width="1.4"/>
+          <path d="M98 62 L100 67 L105 69 L100 71 L98 76 L96 71 L91 69 L96 67 Z" opacity="0.7"/>
+        `,
+        butterfly: `
+          <path d="M160 66 L160 144" opacity="0.55"/>
+          <path d="M160 98 C122 50 68 62 84 106 C94 132 132 126 160 108" stroke="#f4c95d"/>
+          <path d="M160 98 C198 50 252 62 236 106 C226 132 188 126 160 108" stroke="#f4c95d"/>
+          <path d="M160 108 C126 118 106 146 128 156 C144 162 156 140 160 120" />
+          <path d="M160 108 C194 118 214 146 192 156 C176 162 164 140 160 120" />
+          <path d="M154 64 C148 52 138 48 134 50 M166 64 C172 52 182 48 186 50" stroke-width="1.6"/>
+        `,
+        bridge: `
+          <path d="M48 148 L272 148" opacity="0.4"/>
+          <path d="M74 146 C92 78 228 78 246 146" stroke="#f4c95d" stroke-width="2.4"/>
+          <path d="M98 146 C116 98 204 98 222 146" opacity="0.65"/>
+          <circle cx="88" cy="116" r="10"/>
+          <circle cx="232" cy="116" r="10"/>
+          <path d="M140 62 L160 44 L180 62" opacity="0.6"/>
+        `,
+        chair: `
+          <path d="M108 56 L108 152 M108 118 L188 118 L188 152" opacity="0.65"/>
+          <circle cx="134" cy="68" r="12"/>
+          <circle cx="164" cy="72" r="12"/>
+          <path d="M126 82 C126 106 144 114 178 114" />
+          <path d="M168 84 C156 96 144 102 128 96" stroke="#f4c95d"/>
+          <path d="M156 84 C166 102 164 124 178 148" stroke="#f4c95d"/>
+          <path d="M188 118 C206 118 214 134 214 152" />
+        `,
+        flatiron: `
+          <path d="M46 146 L274 146" opacity="0.4"/>
+          <path d="M76 138 Q160 120 244 138" opacity="0.6"/>
+          <circle cx="96" cy="118" r="12"/>
+          <circle cx="116" cy="96" r="12"/>
+          <path d="M108 124 C146 122 192 126 238 134" />
+          <path d="M126 104 C158 106 198 116 234 130" stroke="#f4c95d"/>
+          <path d="M154 68 Q160 54 166 68" opacity="0.7"/>
+        `,
+        scissor: `
+          <path d="M64 138 C118 112 202 68 256 122" stroke="#f4c95d"/>
+          <path d="M64 78 C118 104 202 148 256 94" />
+          <circle cx="88" cy="72" r="12"/>
+          <circle cx="232" cy="134" r="12"/>
+          <circle cx="160" cy="108" r="18" opacity="0.45" stroke-dasharray="4 4"/>
+          <circle cx="160" cy="108" r="4" fill="#f4c95d" stroke="none"/>
+        `,
+        standing: `
+          <path d="M104 34 L104 156" opacity="0.5"/>
+          <circle cx="142" cy="60" r="13"/>
+          <circle cx="166" cy="62" r="12"/>
+          <path d="M132 74 C128 104 132 132 138 156" />
+          <path d="M174 74 C180 104 176 132 170 156" stroke="#f4c95d"/>
+          <path d="M136 86 C152 94 166 94 178 86" stroke="#f4c95d"/>
+          <path d="M226 64 C216 54 202 58 206 72 C210 82 226 92 226 92 C226 92 242 82 246 72 C250 58 236 54 226 64 Z" opacity="0.7"/>
+        `,
+        lazy_dog: `
+          <path d="M48 148 L272 148" opacity="0.4"/>
+          <ellipse cx="148" cy="136" rx="34" ry="11" opacity="0.5"/>
+          <circle cx="104" cy="116" r="12"/>
+          <path d="M116 118 C144 96 176 96 202 126" stroke="#f4c95d"/>
+          <circle cx="176" cy="76" r="12"/>
+          <path d="M176 88 C182 104 196 116 220 128" />
+          <path d="M168 96 C154 104 142 110 132 114" stroke="#f4c95d"/>
+        `,
+        side_by_side: `
+          <path d="M52 144 L268 144" opacity="0.4"/>
+          <circle cx="122" cy="76" r="13"/>
+          <circle cx="198" cy="76" r="13"/>
+          <path d="M118 90 C102 112 106 134 128 144" />
+          <path d="M202 90 C218 112 214 134 192 144" stroke="#f4c95d"/>
+          <path d="M134 94 C150 108 170 108 186 94" stroke="#f4c95d"/>
+          <path d="M160 54 C156 47 146 49 148 57 C150 63 160 69 160 69 C160 69 170 63 172 57 C174 49 164 47 160 54 Z" stroke="#f4c95d" stroke-width="1.5"/>
+        `,
+        cradle: `
+          <path d="M84 124 C126 160 194 160 236 124" opacity="0.65" stroke="#f4c95d"/>
+          <circle cx="128" cy="74" r="13"/>
+          <circle cx="164" cy="82" r="12"/>
+          <path d="M114 88 C98 112 118 138 164 138 C206 138 222 114 198 92" />
+          <path d="M134 94 C146 112 172 116 190 104" stroke="#f4c95d"/>
+          <path d="M160 40 C158 34 150 36 152 42 C154 46 160 50 160 50 C160 50 166 46 168 42 C170 36 162 34 160 40 Z" opacity="0.7"/>
+        `,
+        waterfall: `
+          <path d="M68 62 C110 62 128 96 134 148" stroke="#f4c95d"/>
+          <path d="M84 62 C126 62 144 96 150 148" opacity="0.65"/>
+          <path d="M100 62 C142 62 160 96 166 148" stroke="#f4c95d"/>
+          <path d="M196 148 C196 108 214 82 246 82" />
+          <path d="M104 148 Q160 162 224 148" opacity="0.5"/>
+          <circle cx="192" cy="64" r="12"/>
+          <circle cx="144" cy="52" r="11"/>
+        `,
+        arch: `
+          <path d="M68 148 C96 62 224 62 252 148" stroke="#f4c95d"/>
+          <path d="M98 148 C122 86 198 86 222 148" />
+          <path d="M160 46 A20 20 0 1 0 182 66 A15 15 0 1 1 160 46 Z" stroke="#f4c95d" stroke-width="1.6"/>
+          <path d="M116 148 Q160 128 204 148" opacity="0.5"/>
+        `,
+        pretzel: `
+          <path d="M160 108 C122 52 72 86 98 124 C118 152 160 126 160 108 C160 90 202 64 222 92 C248 130 198 164 160 108 Z" stroke="#f4c95d"/>
+          <circle cx="136" cy="70" r="11"/>
+          <circle cx="184" cy="70" r="11"/>
+          <path d="M144 82 C154 92 166 92 176 82" />
+        `,
+        magic_mountain: `
+          <path d="M44 148 L276 148" opacity="0.4"/>
+          <path d="M56 148 L128 74 L192 148" stroke="#f4c95d"/>
+          <path d="M132 148 L194 86 L262 148" opacity="0.7"/>
+          <circle cx="128" cy="54" r="12"/>
+          <circle cx="194" cy="68" r="11"/>
+          <path d="M114 88 L128 74 L142 88" fill="rgba(244,201,93,0.18)"/>
+        `,
+        massage: `
+          <circle cx="160" cy="64" r="15"/>
+          <path d="M104 146 C108 106 130 88 160 88 C190 88 212 106 216 146" />
+          <path d="M98 102 C112 96 126 92 138 98" stroke="#f4c95d" stroke-width="2.6"/>
+          <path d="M222 102 C208 96 194 92 182 98" stroke="#f4c95d" stroke-width="2.6"/>
+          <path d="M120 74 Q124 62 132 68 M200 74 Q196 62 188 68" stroke="#f4c95d" opacity="0.75"/>
+          <path d="M148 118 Q160 128 172 118" opacity="0.6"/>
+        `,
+        whisper: `
+          <circle cx="128" cy="84" r="20"/>
+          <circle cx="192" cy="84" r="20" stroke="#f4c95d"/>
+          <path d="M148 84 Q160 76 172 84" stroke="#f4c95d"/>
+          <path d="M150 64 Q160 54 170 64" opacity="0.65"/>
+          <path d="M102 146 C106 118 122 108 140 108" />
+          <path d="M218 146 C214 118 198 108 180 108" stroke="#f4c95d"/>
+          <path d="M160 36 C156 29 147 31 149 39 C151 45 160 51 160 51 C160 51 169 45 171 39 C173 31 164 29 160 36 Z" stroke="#f4c95d" stroke-width="1.6"/>
+        `
+      };
+
+      const body = arts[id] || arts.lotus;
+      return `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi artistik">
+          <defs>
+            <linearGradient id="artStroke_${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f4c95d"/>
+              <stop offset="50%" stop-color="#e7b98f"/>
+              <stop offset="100%" stop-color="#d4a373"/>
+            </linearGradient>
+            <filter id="artGlow_${id}" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="2.6" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Bingkai Artistik Halus -->
+          <rect x="10" y="10" width="300" height="160" rx="18" fill="none" stroke="rgba(244,201,93,0.28)" stroke-width="1"/>
+          <rect x="16" y="16" width="288" height="148" rx="14" fill="none" stroke="rgba(212,163,115,0.16)" stroke-width="0.8"/>
+          <!-- Bintang Dekoratif -->
+          <circle cx="34" cy="34" r="1.6" fill="#f4c95d" opacity="0.65"/>
+          <circle cx="286" cy="34" r="1.6" fill="#f4c95d" opacity="0.65"/>
+          <circle cx="34" cy="146" r="1.4" fill="#d4a373" opacity="0.5"/>
+          <circle cx="286" cy="146" r="1.4" fill="#d4a373" opacity="0.5"/>
+          <!-- Garis Seni Utama -->
+          <g fill="none" stroke="url(#artStroke_${id})" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" filter="url(#artGlow_${id})">
+            ${body}
+          </g>
+        </svg>
+      `;
+    }
+
+    /* =========================================================
+       GALERI KARTU TANTANGAN
+       ========================================================= */
+    function openGalleryModal() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+      ASMARA_CHALLENGES.forEach((ch, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-black/30 border border-[#d4a373]/28 hover:border-[#f4c95d]/60 transition flex flex-col gap-2';
+        card.innerHTML = `
+          <div class="gallery-art-box">${getChallengeIllustrationSVG(ch.id)}</div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#9e2a47]/45 border border-[#d4a373]/30 text-[#f4c95d] font-semibold">
+              #${idx + 1} • ${ch.category}
+            </span>
+            <span class="text-xs">${'🔥'.repeat(ch.intensity)}</span>
+          </div>
+          <h3 class="font-serif-luxury text-lg font-semibold text-[#f4c95d] leading-snug">${ch.title}</h3>
+          <p class="text-xs text-[#fdf2f4]/80 leading-relaxed">${ch.desc}</p>
+        `;
+        grid.appendChild(card);
+      });
+      const modal = document.getElementById('gallery-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGalleryModal() {
+      const modal = document.getElementById('gallery-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    ];
+
+    const ICON_CHOICES = ['👑', '💎', '❤️', '🌹'];
+
+    // Mapping pip dadu 3x3
+    const DICE_PIPS = {
+      1: [4],
+      2: [0, 8],
+      3: [0, 4, 8],
+      4: [0, 2, 6, 8],
+      5: [0, 2, 4, 6, 8],
+      6: [0, 2, 3, 5, 6, 8]
+    };
+
+    /* =========================================================
+       2. STATE PERMAINAN
+       ========================================================= */
+    let selectedIconP1 = '👑';
+    let selectedIconP2 = '🌹';
+    let players = [];
+    let currentIdx = 0;
+    let isAnimating = false;
+    let gameOver = false;
+
+    // Timer tantangan
+    let timerInterval = null;
+    let timerRemaining = 120;
+    let timerDefault = 120;
+    let timerRunning = false;
+    let challengeResolver = null;
+
+    // Audio
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // Animasi kelopak mawar
+    let petalFrameId = null;
+
+    /* =========================================================
+       3. EFEK SUARA LEMBUT & ELEGAN (WEB AUDIO API)
+       ========================================================= */
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Suara Hidup' : 'Suara Mati';
+      if (soundEnabled) {
+        initAudio();
+        playChime(523.25, 0.14, 0.08);
+      }
+    }
+
+    function playChime(freq, duration = 0.25, volume = 0.09, delay = 0, type = 'sine') {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playDiceTick() {
+      playChime(280 + Math.random() * 180, 0.08, 0.05, 0, 'triangle');
+    }
+
+    function playStepTone() {
+      playChime(392, 0.12, 0.06, 0, 'sine');
+      playChime(587.33, 0.14, 0.04, 0.03, 'sine');
+    }
+
+    function playLadderTone() {
+      [392, 493.88, 587.33, 783.99].forEach((n, i) => {
+        playChime(n, 0.35, 0.08, i * 0.09, 'sine');
+      });
+    }
+
+    function playSnakeTone() {
+      [440, 392, 329.63, 261.63].forEach((n, i) => {
+        playChime(n, 0.3, 0.07, i * 0.1, 'triangle');
+      });
+    }
+
+    function playChallengeTone() {
+      // Akor romantis lembut (Cmaj7)
+      playChime(261.63, 0.7, 0.07, 0, 'sine');
+      playChime(329.63, 0.7, 0.06, 0.07, 'sine');
+      playChime(392.00, 0.7, 0.06, 0.14, 'sine');
+      playChime(493.88, 0.85, 0.07, 0.21, 'sine');
+    }
+
+    function playTimerDoneTone() {
+      playChime(659.25, 0.4, 0.09, 0, 'sine');
+      playChime(880, 0.5, 0.09, 0.18, 'sine');
+    }
+
+    function playWinTone() {
+      const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+      notes.forEach((n, i) => playChime(n, 0.85, 0.09, i * 0.14, 'sine'));
+    }
+
+    /* =========================================================
+       4. PEMBUATAN PAPAN ZIG-ZAG & GRAFIK SVG
+       ========================================================= */
+    function getCellRowCol(num) {
+      const idx = num - 1;
+      const rowFromBottom = Math.floor(idx / 10);
+      const row = 9 - rowFromBottom;
+      let col = idx % 10;
+      if (rowFromBottom % 2 === 1) col = 9 - col;
+      return { row, col };
+    }
+
+    function getCellCenterPercent(num) {
+      const { row, col } = getCellRowCol(num);
+      return { x: (col + 0.5) * 10, y: (row + 0.5) * 10 };
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById('board-grid');
+      grid.innerHTML = '';
+
+      for (let r = 0; r < 10; r++) {
+        const rowFromBottom = 9 - r;
+        for (let c = 0; c < 10; c++) {
+          const isReversed = rowFromBottom % 2 === 1;
+          const colNum = isReversed ? (9 - c) : c;
+          const cellNum = rowFromBottom * 10 + colNum + 1;
+
+          const cell = document.createElement('div');
+          cell.className = `cell ${(r + c) % 2 === 0 ? 'cell-even' : 'cell-odd'}`;
+          if (cellNum === 1) cell.classList.add('cell-start');
+          if (cellNum === 100) cell.classList.add('cell-finish');
+
+          const numSpan = document.createElement('span');
+          numSpan.textContent = cellNum;
+          cell.appendChild(numSpan);
+
+          if (cellNum === 100) {
+            const crown = document.createElement('span');
+            crown.textContent = '👑';
+            crown.className = 'absolute inset-0 flex items-center justify-center text-lg sm:text-2xl pt-2';
+            cell.appendChild(crown);
+          } else if (cellNum === 1) {
+            const startHeart = document.createElement('span');
+            startHeart.textContent = '🌹';
+            startHeart.className = 'absolute right-1 bottom-0.5 text-xs sm:text-base opacity-85';
+            cell.appendChild(startHeart);
+          } else if (CHALLENGE_MAP[cellNum]) {
+            cell.classList.add('cell-challenge');
+            const badge = document.createElement('span');
+            badge.className = 'challenge-pulse';
+            badge.textContent = CHALLENGE_MAP[cellNum];
+            cell.appendChild(badge);
+          }
+
+          grid.appendChild(cell);
+        }
+      }
+
+      drawLuxurySVG();
+    }
+
+    function drawLuxurySVG() {
+      const svg = document.getElementById('board-svg');
+      svg.innerHTML = '';
+      const ns = 'http://www.w3.org/2000/svg';
+
+      // Gradasi Emas untuk Tangga
+      const defs = document.createElementNS(ns, 'defs');
+      defs.innerHTML = `
+        <linearGradient id="goldLadder" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff0b3" />
+          <stop offset="50%" stop-color="#f4c95d" />
+          <stop offset="100%" stop-color="#b8804a" />
+        </linearGradient>
+        <linearGradient id="crimsonRibbon" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#e04f75" />
+          <stop offset="50%" stop-color="#9e2a47" />
+          <stop offset="100%" stop-color="#5e1629" />
+        </linearGradient>
+      `;
+      svg.appendChild(defs);
+
+      // 1. Tangga Emas Berkilau (Naik)
+      Object.entries(LADDERS).forEach(([startStr, endStr]) => {
+        const s = getCellCenterPercent(Number(startStr));
+        const e = getCellCenterPercent(Number(endStr));
+        const x1 = s.x * 10, y1 = s.y * 10;
+        const x2 = e.x * 10, y2 = e.y * 10;
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        const angle = Math.atan2(dy, dx);
+        const px = -Math.sin(angle) * 16;
+        const py = Math.cos(angle) * 16;
+
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('opacity', '0.88');
+
+        // Anak tangga
+        const steps = Math.max(4, Math.floor(len / 52));
+        for (let i = 1; i < steps; i++) {
+          const t = i / steps;
+          const rx = x1 + dx * t;
+          const ry = y1 + dy * t;
+          const rung = document.createElementNS(ns, 'line');
+          rung.setAttribute('x1', rx - px);
+          rung.setAttribute('y1', ry - py);
+          rung.setAttribute('x2', rx + px);
+          rung.setAttribute('y2', ry + py);
+          rung.setAttribute('stroke', 'url(#goldLadder)');
+          rung.setAttribute('stroke-width', '7');
+          rung.setAttribute('stroke-linecap', 'round');
+          g.appendChild(rung);
+        }
+
+        // Dua sisi rel tangga
+        [-1, 1].forEach(side => {
+          const rail = document.createElementNS(ns, 'line');
+          rail.setAttribute('x1', x1 + side * px);
+          rail.setAttribute('y1', y1 + side * py);
+          rail.setAttribute('x2', x2 + side * px);
+          rail.setAttribute('y2', y2 + side * py);
+          rail.setAttribute('stroke', 'url(#goldLadder)');
+          rail.setAttribute('stroke-width', '9');
+          rail.setAttribute('stroke-linecap', 'round');
+          g.appendChild(rail);
+        });
+
+        svg.appendChild(g);
+      });
+
+      // 2. Pita Romantis / Ular Velvet Crimson (Turun)
+      Object.entries(SNAKES).forEach(([headStr, tailStr], idx) => {
+        const h = getCellCenterPercent(Number(headStr));
+        const t = getCellCenterPercent(Number(tailStr));
+        const x1 = h.x * 10, y1 = h.y * 10;
+        const x2 = t.x * 10, y2 = t.y * 10;
+
+        const dir = idx % 2 === 0 ? 1 : -1;
+        const midX = (x1 + x2) / 2;
+        const cx1 = midX + dir * 75;
+        const cy1 = y1 + (y2 - y1) * 0.25;
+        const cx2 = midX - dir * 75;
+        const cy2 = y1 + (y2 - y1) * 0.75;
+        const d = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('opacity', '0.9');
+
+        const shadow = document.createElementNS(ns, 'path');
+        shadow.setAttribute('d', d);
+        shadow.setAttribute('fill', 'none');
+        shadow.setAttribute('stroke', 'rgba(0,0,0,0.45)');
+        shadow.setAttribute('stroke-width', '22');
+        shadow.setAttribute('stroke-linecap', 'round');
+        g.appendChild(shadow);
+
+        const body = document.createElementNS(ns, 'path');
+        body.setAttribute('d', d);
+        body.setAttribute('fill', 'none');
+        body.setAttribute('stroke', 'url(#crimsonRibbon)');
+        body.setAttribute('stroke-width', '16');
+        body.setAttribute('stroke-linecap', 'round');
+        g.appendChild(body);
+
+        const shimmer = document.createElementNS(ns, 'path');
+        shimmer.setAttribute('d', d);
+        shimmer.setAttribute('fill', 'none');
+        shimmer.setAttribute('stroke', 'rgba(244, 201, 93, 0.55)');
+        shimmer.setAttribute('stroke-width', '3.5');
+        shimmer.setAttribute('stroke-dasharray', '12 16');
+        shimmer.setAttribute('stroke-linecap', 'round');
+        g.appendChild(shimmer);
+
+        // Permata / simpul kepala pita di titik mulai turun
+        const knot = document.createElementNS(ns, 'circle');
+        knot.setAttribute('cx', x1);
+        knot.setAttribute('cy', y1);
+        knot.setAttribute('r', '13');
+        knot.setAttribute('fill', '#c93b5e');
+        knot.setAttribute('stroke', '#f4c95d');
+        knot.setAttribute('stroke-width', '3');
+        g.appendChild(knot);
+
+        svg.appendChild(g);
+      });
+    }
+
+    /* =========================================================
+       5. SETUP PEMAIN & UI
+       ========================================================= */
+    function renderIconSelectors() {
+      const renderFor = (containerId, selected, onSelect) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = '';
+        ICON_CHOICES.forEach(icon => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `icon-option w-10 h-10 rounded-xl text-xl flex items-center justify-center ${icon === selected ? 'selected' : ''}`;
+          btn.textContent = icon;
+          btn.onclick = () => onSelect(icon);
+          el.appendChild(btn);
+        });
+      };
+
+      renderFor('icons-p1', selectedIconP1, icon => {
+        selectedIconP1 = icon;
+        renderIconSelectors();
+      });
+      renderFor('icons-p2', selectedIconP2, icon => {
+        selectedIconP2 = icon;
+        renderIconSelectors();
+      });
+    }
+
+    function openSetupModal() {
+      stopPetals();
+      clearChallengeTimer();
+      document.getElementById('win-modal').classList.add('hidden');
+      document.getElementById('win-modal').classList.remove('flex');
+      document.getElementById('challenge-modal').classList.add('hidden');
+      document.getElementById('challenge-modal').classList.remove('flex');
+      document.getElementById('setup-modal').classList.remove('hidden');
+      document.getElementById('setup-modal').classList.add('flex');
+    }
+
+    function startGame() {
+      initAudio();
+      const name1 = document.getElementById('input-p1').value.trim() || 'Suami';
+      const name2 = document.getElementById('input-p2').value.trim() || 'Istri';
+
+      players = [
+        { id: 0, name: name1, icon: selectedIconP1, color: '#f4c95d', pos: 1 },
+        { id: 1, name: name2, icon: selectedIconP2, color: '#e04f75', pos: 1 }
+      ];
+
+      currentIdx = 0;
+      isAnimating = false;
+      gameOver = false;
+
+      document.getElementById('setup-modal').classList.add('hidden');
+      document.getElementById('setup-modal').classList.remove('flex');
+      document.getElementById('btn-setup').classList.remove('hidden');
+
+      clearLog();
+      addLog(`Malam dimulai untuk ${name1} ${selectedIconP1} & ${name2} ${selectedIconP2}.`);
+
+      renderTokens();
+      updateUI();
+      setDiceFace(1);
+      setStatus(`Giliran ${players[0].name} melempar dadu 🎲`);
+      playChallengeTone();
+    }
+
+    function restartSamePlayers() {
+      stopPetals();
+      clearChallengeTimer();
+      document.getElementById('win-modal').classList.add('hidden');
+      document.getElementById('win-modal').classList.remove('flex');
+
+      players.forEach(p => p.pos = 1);
+      currentIdx = 0;
+      isAnimating = false;
+      gameOver = false;
+
+      clearLog();
+      addLog('Ronde baru dimulai! Semoga malam ini semakin hangat 🌹');
+
+      renderTokens();
+      updateUI();
+      setDiceFace(1);
+      setStatus(`Giliran ${players[0].name} melempar dadu 🎲`);
+    }
+
+    function renderTokens() {
+      const layer = document.getElementById('tokens-layer');
+      layer.innerHTML = '';
+      players.forEach(p => {
+        const el = document.createElement('div');
+        el.id = `token-${p.id}`;
+        el.className = 'player-token';
+        el.style.borderColor = p.color;
+        el.textContent = p.icon;
+        layer.appendChild(el);
+      });
+      repositionTokens();
+    }
+
+    function repositionTokens() {
+      const sameCell = players.length === 2 && players[0].pos === players[1].pos;
+      players.forEach((p, idx) => {
+        const el = document.getElementById(`token-${p.id}`);
+        if (!el) return;
+        const center = getCellCenterPercent(p.pos);
+        const offsetX = sameCell ? (idx === 0 ? -1.9 : 1.9) : 0;
+        const offsetY = sameCell ? (idx === 0 ? -1.2 : 1.4) : 0;
+        el.style.left = `${center.x + offsetX}%`;
+        el.style.top = `${center.y + offsetY}%`;
+
+        if (idx === currentIdx && !gameOver) {
+          el.classList.add('active-glow');
+        } else {
+          el.classList.remove('active-glow');
+        }
+      });
+    }
+
+    function updateUI() {
+      const cur = players[currentIdx];
+      document.getElementById('turn-icon').textContent = cur.icon;
+      document.getElementById('turn-name').textContent = cur.name;
+      document.getElementById('turn-pos').textContent = `Kotak ${cur.pos}`;
+
+      const btnRoll = document.getElementById('btn-roll');
+      const diceBox = document.getElementById('dice-box');
+      const disabled = isAnimating || gameOver;
+      btnRoll.disabled = disabled;
+      diceBox.classList.toggle('disabled', disabled);
+
+      const list = document.getElementById('players-status');
+      list.innerHTML = '';
+      players.forEach((p, idx) => {
+        const active = idx === currentIdx && !gameOver;
+        const pct = Math.min(100, p.pos);
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-2xl border transition-all ${
+          active ? 'bg-[#9e2a47]/35 border-[#f4c95d]/65 shadow-md' : 'bg-black/25 border-[#d4a373]/20 opacity-80'
+        }`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xl">${p.icon}</span>
+              <span class="font-semibold text-sm text-[#fdf2f4] truncate">${p.name}</span>
+            </div>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-black/40 text-[#f4c95d]">#${p.pos}</span>
+          </div>
+          <div class="w-full h-1.5 bg-black/45 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background: linear-gradient(90deg, #9e2a47, ${p.color});"></div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function setStatus(text) {
+      document.getElementById('status-message').textContent = text;
+    }
+
+    function addLog(text) {
+      const ul = document.getElementById('game-log');
+      const li = document.createElement('li');
+      li.textContent = text;
+      ul.prepend(li);
+      if (ul.children.length > 20) ul.removeChild(ul.lastChild);
+    }
+
+    function clearLog() {
+      document.getElementById('game-log').innerHTML = '';
+    }
+
+    function setDiceFace(val) {
+      const show = DICE_PIPS[val] || [4];
+      for (let i = 0; i < 9; i++) {
+        document.getElementById(`pip-${i}`).classList.toggle('show', show.includes(i));
+      }
+    }
+
+    /* =========================================================
+       6. MEKANIK PERMAINAN, ANIMASI & TANTANGAN
+       ========================================================= */
+    const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+    async function handleRoll() {
+      if (isAnimating || gameOver) return;
+      initAudio();
+      isAnimating = true;
+      updateUI();
+
+      const player = players[currentIdx];
+      const diceBox = document.getElementById('dice-box');
+
+      setStatus(`${player.name} melempar dadu... ✨`);
+      diceBox.classList.add('dice-rolling');
+
+      for (let i = 0; i < 8; i++) {
+        setDiceFace(Math.floor(Math.random() * 6) + 1);
+        playDiceTick();
+        await sleep(80);
+      }
+
+      const roll = Math.floor(Math.random() * 6) + 1;
+      diceBox.classList.remove('dice-rolling');
+      setDiceFace(roll);
+
+      addLog(`${player.icon} ${player.name} mendapat angka ${roll}.`);
+      setStatus(`${player.name} mendapat angka ${roll}`);
+      await sleep(320);
+
+      await movePlayerSteps(player, roll);
+
+      // Cek Tangga atau Pita Romantis
+      await checkSnakesOrLadders(player);
+
+      // Cek Kotak Tantangan Kama Sutra
+      if (CHALLENGE_MAP[player.pos] && player.pos < BOARD_SIZE) {
+        setStatus(`${player.name} berhenti di Kotak Tantangan! 🔥`);
+        await sleep(280);
+        const completed = await openChallengeModal(player);
+
+        if (completed) {
+          addLog(`✨ ${player.name} menyelesaikan tantangan (+1 langkah).`);
+          setStatus(`Luar biasa! ${player.name} bonus maju 1 langkah ✨`);
+          await movePlayerSteps(player, 1);
+          await checkSnakesOrLadders(player);
+        } else {
+          addLog(`↩️ ${player.name} melewati tantangan (mundur 2 langkah).`);
+          setStatus(`${player.name} melewati tantangan, mundur 2 langkah`);
+          await movePlayerSteps(player, -2);
+          await checkSnakesOrLadders(player);
+        }
+      }
+
+      // Cek Kemenangan
+      if (player.pos === BOARD_SIZE) {
+        gameOver = true;
+        isAnimating = false;
+        updateUI();
+        showWinModal(player);
+        return;
+      }
+
+      // Bonus lempar lagi jika angka 6
+      if (roll === 6) {
+        setStatus(`Angka 6! ${player.name} berhak melempar lagi 💋`);
+        addLog(`🎁 ${player.name} dapat bonus lempar lagi.`);
+      } else {
+        currentIdx = (currentIdx + 1) % players.length;
+        setStatus(`Giliran ${players[currentIdx].name} melempar dadu 🎲`);
+      }
+
+      isAnimating = false;
+      repositionTokens();
+      updateUI();
+    }
+
+    async function movePlayerSteps(player, delta) {
+      const token = document.getElementById(`token-${player.id}`);
+      const path = [];
+
+      if (delta > 0) {
+        const target = player.pos + delta;
+        if (target <= BOARD_SIZE) {
+          for (let p = player.pos + 1; p <= target; p++) path.push(p);
+        } else {
+          for (let p = player.pos + 1; p <= BOARD_SIZE; p++) path.push(p);
+          const bounce = BOARD_SIZE - (target - BOARD_SIZE);
+          for (let p = BOARD_SIZE - 1; p >= bounce; p--) path.push(p);
+          setStatus(`Kelebihan dari 100, memantul mundur ↩️`);
+        }
+      } else if (delta < 0) {
+        const target = Math.max(1, player.pos + delta);
+        for (let p = player.pos - 1; p >= target; p--) path.push(p);
+      }
+
+      for (const nextPos of path) {
+        player.pos = nextPos;
+        repositionTokens();
+        if (token) {
+          token.classList.remove('hopping');
+          void token.offsetWidth;
+          token.classList.add('hopping');
+        }
+        playStepTone();
+        updateUI();
+        await sleep(230);
+      }
+    }
+
+    async function checkSnakesOrLadders(player) {
+      const token = document.getElementById(`token-${player.id}`);
+      if (LADDERS[player.pos]) {
+        const dest = LADDERS[player.pos];
+        setStatus(`Romantis! ${player.name} naik tangga ke ${dest} ✨`);
+        addLog(`🪜 ${player.name} naik tangga: ${player.pos} → ${dest}`);
+        playLadderTone();
+        await sleep(260);
+        if (token) token.classList.add('sliding');
+        player.pos = dest;
+        repositionTokens();
+        updateUI();
+        await sleep(740);
+        if (token) token.classList.remove('sliding');
+      } else if (SNAKES[player.pos]) {
+        const dest = SNAKES[player.pos];
+        setStatus(`Ups! ${player.name} meluncur di pita ke ${dest} 💋`);
+        addLog(`🎀 ${player.name} turun pita: ${player.pos} → ${dest}`);
+        playSnakeTone();
+        await sleep(260);
+        if (token) token.classList.add('sliding');
+        player.pos = dest;
+        repositionTokens();
+        updateUI();
+        await sleep(740);
+        if (token) token.classList.remove('sliding');
+      }
+    }
+
+    /* =========================================================
+       7. MODAL TANTANGAN & TIMER OPSIONAL
+       ========================================================= */
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function openChallengeModal(player) {
+      return new Promise(resolve => {
+        challengeResolver = resolve;
+        const ch = ASMARA_CHALLENGES[Math.floor(Math.random() * ASMARA_CHALLENGES.length)];
+
+        document.getElementById('ch-category').textContent = ch.category;
+        document.getElementById('ch-intensity').textContent = '🔥'.repeat(ch.intensity);
+        const illuEl = document.getElementById('ch-illustration');
+        illuEl.innerHTML = getChallengeIllustrationSVG(ch.id);
+        illuEl.style.animation = 'none';
+        void illuEl.offsetWidth;
+        illuEl.style.animation = '';
+        document.getElementById('ch-player-label').textContent = `${player.icon} Giliran ${player.name}`;
+        document.getElementById('ch-title').textContent = ch.title;
+        document.getElementById('ch-desc').textContent = ch.desc;
+        document.getElementById('ch-tips').textContent = ch.tips;
+
+        timerDefault = ch.duration || 120;
+        resetChallengeTimer();
+
+        const modal = document.getElementById('challenge-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        playChallengeTone();
+      });
+    }
+
+    function toggleChallengeTimer() {
+      initAudio();
+      const btn = document.getElementById('btn-timer-toggle');
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = '▶ Lanjut';
+      } else {
+        if (timerRemaining <= 0) timerRemaining = timerDefault;
+        timerRunning = true;
+        btn.textContent = '⏸ Jeda';
+        timerInterval = setInterval(() => {
+          timerRemaining--;
+          document.getElementById('ch-timer-display').textContent = formatTime(Math.max(0, timerRemaining));
+          if (timerRemaining <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            btn.textContent = '▶ Mulai';
+            playTimerDoneTone();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetChallengeTimer() {
+      clearChallengeTimer();
+      timerRemaining = timerDefault;
+      document.getElementById('ch-timer-display').textContent = formatTime(timerRemaining);
+      document.getElementById('btn-timer-toggle').textContent = '▶ Mulai';
+    }
+
+    function clearChallengeTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRunning = false;
+    }
+
+    function resolveChallenge(completed) {
+      clearChallengeTimer();
+      const modal = document.getElementById('challenge-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (challengeResolver) {
+        const res = challengeResolver;
+        challengeResolver = null;
+        res(completed);
+      }
+    }
+
+    /* =========================================================
+       8. LAYAR KEMENANGAN & HUJAN KELOPAK MAWAR / HATI EMAS
+       ========================================================= */
+    function showWinModal(winner) {
+      playWinTone();
+      document.getElementById('win-icon').textContent = winner.icon;
+      document.getElementById('win-text').textContent = `${winner.name} mencapai kotak 100 lebih dulu!`;
+      const modal = document.getElementById('win-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      addLog(`🏆 ${winner.name} memenangkan Ular Tangga Asmara!`);
+      startPetals();
+    }
+
+    function startPetals() {
+      const canvas = document.getElementById('petal-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const items = Array.from({ length: 45 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        size: Math.random() * 14 + 14,
+        vy: Math.random() * 1.8 + 1.1,
+        vx: (Math.random() - 0.5) * 1.2,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 2.5,
+        symbol: Math.random() < 0.5 ? '🌹' : (Math.random() < 0.5 ? '💛' : '✨')
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        items.forEach(p => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.font = `${p.size}px serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(p.symbol, 0, 0);
+          ctx.restore();
+
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.015) * 0.6;
+          p.rot += p.vRot;
+
+          if (p.y > canvas.height + 24) {
+            p.y = -24;
+            p.x = Math.random() * canvas.width;
+          }
+        });
+        petalFrameId = requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    function stopPetals() {
+      if (petalFrameId) {
+        cancelAnimationFrame(petalFrameId);
+        petalFrameId = null;
+      }
+      const canvas = document.getElementById('petal-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /* =========================================================
+       9. INISIALISASI
+       ========================================================= */
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('petal-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    window.onload = () => {
+      renderBoard();
+      renderIconSelectors();
+      setDiceFace(1);
+    };
+  </script>
+</body>
+</html>
